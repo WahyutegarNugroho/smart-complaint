@@ -45,7 +45,7 @@ export default async function SettingsPage({
     <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 pb-32">
       {errorMessage && <ErrorToast key={errorMessage} message={errorMessage} />}
       {successMessage && <SuccessToast key={successMessage} message={successMessage} />}
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
         
         {/* Header Section */}
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -94,7 +94,7 @@ export default async function SettingsPage({
             Smart Complaint App • Sesi Aman Terenkripsi Supabase SSR
           </p>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

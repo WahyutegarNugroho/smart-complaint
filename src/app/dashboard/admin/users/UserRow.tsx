@@ -170,7 +170,7 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
 
           <div className="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-850">
+            <div className="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/60">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 bg-blue-50 dark:bg-blue-950/60 rounded-xl flex items-center justify-center text-blue-800 dark:text-blue-300 border border-blue-200/60 dark:border-blue-900/40">
                   <User size={20} aria-hidden="true" />
@@ -244,7 +244,7 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 bg-slate-50/60 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+            <div className="px-6 py-4 bg-slate-50/60 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex justify-end">
               <button
                 onClick={() => setShowModal(false)}
                 className="px-6 py-2.5 bg-blue-800 hover:bg-blue-900 active:bg-blue-950 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none min-h-[44px]"

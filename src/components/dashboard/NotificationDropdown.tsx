@@ -25,6 +25,7 @@ export default function NotificationDropdown({ notifications: initialNotificatio
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isMarkingAll, setIsMarkingAll] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+  const desktopPortalRef = useRef<HTMLDivElement>(null)
   const bellRef = useRef<HTMLButtonElement>(null)
 
   // Sync state if initialNotifications changes (e.g. Server Component updates)
@@ -47,6 +48,7 @@ export default function NotificationDropdown({ notifications: initialNotificatio
   useEffect(() => {
     let active = true
     const interval = setInterval(async () => {
+      if (bellRef.current && bellRef.current.offsetParent === null) return
       try {
         const res = await fetch('/api/notifications')
         if (!active) return
@@ -83,7 +85,10 @@ export default function NotificationDropdown({ notifications: initialNotificatio
   // Close dropdown on click outside or Escape
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const target = event.target as Node
+      const insideTrigger = dropdownRef.current?.contains(target) ?? false
+      const insideDesktopPortal = desktopPortalRef.current?.contains(target) ?? false
+      if (!insideTrigger && !insideDesktopPortal) {
         setIsOpen(false)
       }
     }
@@ -226,7 +231,7 @@ export default function NotificationDropdown({ notifications: initialNotificatio
           notifications.map((notif) => (
             <div 
               key={notif.id} 
-              className={`p-4 transition-colors flex items-start gap-3.5 ${notif.isRead ? 'bg-transparent hover:bg-slate-50/50 dark:hover:bg-slate-850/50' : 'bg-blue-50/40 dark:bg-blue-950/20 hover:bg-blue-50/60'}`}
+              className={`p-4 transition-colors flex items-start gap-3.5 ${notif.isRead ? 'bg-transparent hover:bg-slate-50/50 dark:hover:bg-slate-800/50' : 'bg-blue-50/40 dark:bg-blue-950/20 hover:bg-blue-50/60'}`}
             >
               <div className="shrink-0 pt-0.5">
                 {notif.type === 'DELETE' ? (
@@ -303,6 +308,7 @@ export default function NotificationDropdown({ notifications: initialNotificatio
           {/* Desktop Dropdown (Portal to body) */}
           {desktopPos && createPortal(
             <div
+              ref={desktopPortalRef}
               className="fixed z-[9999] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden text-slate-900 dark:text-white"
               style={{ top: desktopPos.top, left: desktopPos.left, width: '384px' }}
             >

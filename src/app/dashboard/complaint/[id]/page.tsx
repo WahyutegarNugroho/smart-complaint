@@ -5,11 +5,12 @@ import { respondToComplaint } from '@/app/dashboard/actions'
 import { getCachedProfile } from '@/lib/profile'
 import { 
   Calendar, 
-  ShieldAlert,
+  BadgeCheck,
   Zap,
   MessageSquare,
   Send,
-  ChevronLeft
+  ChevronLeft,
+  Edit3
 } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -61,9 +62,9 @@ export default async function ComplaintDetailPage({
   if (isForbidden) forbidden()
   if (dbError) {
     return (
-      <main className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
+      <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
         <SectionErrorFallback title="Gagal Memuat Rincian Laporan" message={dbError} />
-      </main>
+      </div>
     )
   }
   if (!complaint) notFound()
@@ -76,7 +77,7 @@ export default async function ComplaintDetailPage({
     <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 pb-32">
       {errorMessage && <ErrorToast key={errorMessage} message={errorMessage} />}
       {successMessage && <SuccessToast key={successMessage} message={successMessage} />}
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
         
         {/* Header Section */}
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -85,7 +86,7 @@ export default async function ComplaintDetailPage({
               <Link 
                 href="/dashboard" 
                 aria-label="Kembali ke beranda pengaduan"
-                className="h-10 w-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <ChevronLeft size={20} />
               </Link>
@@ -151,12 +152,12 @@ export default async function ComplaintDetailPage({
                 </div>
                 
                 <div className="flex items-center justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 w-full sm:w-auto">
-                    <div className="h-8 w-8 bg-white dark:bg-slate-800 rounded-lg flex items-center justify-center text-blue-800 dark:text-blue-400 border border-slate-200 dark:border-slate-700 shadow-xs">
+                  <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700/80 w-full sm:w-auto">
+                    <div className="h-8 w-8 bg-white dark:bg-slate-900 rounded-lg flex items-center justify-center text-blue-800 dark:text-blue-400 border border-slate-200 dark:border-slate-700 shadow-xs">
                       <Calendar size={15} />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Tanggal Lapor</p>
+                      <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tanggal Lapor</p>
                       <p className="text-xs font-mono font-bold tabular-nums text-slate-900 dark:text-white">
                         {safeFormatDate(complaint.createdAt, { day: '2-digit', month: 'short', year: 'numeric' })}
                       </p>
@@ -172,21 +173,28 @@ export default async function ComplaintDetailPage({
                 {(complaint.author?.name || '?').charAt(0).toUpperCase()}
               </div>
               <div className="space-y-0.5">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                     {complaint.author?.name || 'Anonim'}
                   </h3>
                   {complaint.author?.isVerified && (
-                    <ShieldAlert size={15} className="text-emerald-600" fill="currentColor" />
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                      <BadgeCheck size={12} aria-hidden="true" />
+                      Terverifikasi
+                    </span>
                   )}
                 </div>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                  <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300">
                     Warga RT {complaint.author?.rt || '-'}
                   </span>
-                  <span className="text-slate-400 dark:text-slate-600">•</span>
-                  <span className="font-mono text-slate-500 dark:text-slate-500">
-                    @{complaint.author?.username || 'user'}
+                  <span className="text-slate-400 dark:text-slate-600" aria-hidden="true">•</span>
+                  <span className="font-mono text-slate-600 dark:text-slate-400">
+                    {complaint.author?.username
+                      ? complaint.author.username.includes('@')
+                        ? complaint.author.username
+                        : `@${complaint.author.username}`
+                      : '@user'}
                   </span>
                 </div>
               </div>
@@ -332,16 +340,25 @@ export default async function ComplaintDetailPage({
               <div className="pt-2">
                 <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
                   <div className="space-y-1">
-                    <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Batalkan Laporan</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Laporan belum diverifikasi dan dapat dibatalkan jika sudah tidak diperlukan.</p>
+                    <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Kelola Laporan</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Laporan belum diverifikasi sehingga Anda masih dapat menyunting rincian atau membatalkannya.
+                    </p>
                   </div>
+                  <Link
+                    href={`/dashboard/complaint/${complaint.id}/edit`}
+                    className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-blue-800 hover:text-white transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  >
+                    <Edit3 size={16} aria-hidden="true" />
+                    Edit Laporan
+                  </Link>
                   <CitizenDeleteButton id={complaint.id} />
                 </div>
               </div>
             )}
           </div>
         </div>
-      </main>
+      </div>
 
       {/* 📄 PRINT RECEIPT - muncul saat Cetak Tanda Terima */}
       <div className="hidden print:block">

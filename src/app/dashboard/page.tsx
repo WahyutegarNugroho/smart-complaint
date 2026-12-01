@@ -98,7 +98,7 @@ export default async function DashboardPage({
         )}
 
         {!rawStatus && (
-          <Suspense fallback={<SectionSkeleton type="announcements" />}>
+          <Suspense fallback={<SectionSkeleton type="announcements-cards" />}>
             <AnnouncementsSection />
           </Suspense>
         )}

@@ -81,7 +81,7 @@ export default function EditComplaintForm({
 
   return (
     <div className="min-h-screen bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 pb-24">
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
         
         {/* Header Section */}
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -203,7 +203,7 @@ export default function EditComplaintForm({
                 {!previewUrl ? (
                   <label 
                     htmlFor="image-upload"
-                    className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-600 bg-slate-50/50 dark:bg-slate-850 h-56 transition-colors cursor-pointer group"
+                    className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-600 bg-slate-50/50 dark:bg-slate-800/40 h-56 transition-colors cursor-pointer group"
                   >
                     <div className="h-12 w-12 bg-blue-50 dark:bg-blue-950/50 rounded-xl flex items-center justify-center text-blue-700 dark:text-blue-400 mb-3 border border-blue-200/50 dark:border-blue-900/40 group-hover:scale-105 transition-transform">
                       <UploadCloud size={24} />
@@ -272,14 +272,14 @@ export default function EditComplaintForm({
               </SubmitButton>
               <Link 
                 href={`/dashboard/complaint/${id}`}
-                className="w-full min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-850 hover:text-slate-900 dark:hover:text-white text-center transition-colors flex items-center justify-center shadow-sm"
+                className="w-full min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white text-center transition-colors flex items-center justify-center shadow-sm"
               >
                 Batalkan Perubahan
               </Link>
             </div>
           </div>
         </form>
-      </main>
+      </div>
     </div>
   )
 }

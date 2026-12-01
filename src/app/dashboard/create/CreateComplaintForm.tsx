@@ -114,13 +114,13 @@ export default function CreateComplaintForm({
   return (
     <div className="min-h-screen bg-brand-canvas-soft text-brand-ink font-sans selection:bg-brand-primary/20 transition-colors duration-300 pb-32">
       
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
         
         {/* 👋 HEADER SECTION */}
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-3 mb-1">
-              <Link href="/dashboard" aria-label="Kembali ke dashboard" className="h-10 w-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[40px] min-w-[40px]">
+              <Link href="/dashboard" aria-label="Kembali ke dashboard" className="h-11 w-11 min-h-[44px] min-w-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
                 <ChevronLeft aria-hidden="true" size={20} />
               </Link>
               <span className="text-xs font-semibold text-blue-800 dark:text-blue-400 uppercase tracking-wider">Layanan Aspirasi & Pengaduan Warga</span>
@@ -133,6 +133,7 @@ export default function CreateComplaintForm({
           <button
             type="button"
             onClick={() => setIsUrgent(!isUrgent)}
+            aria-pressed={isUrgent}
             aria-label={isUrgent ? 'Setel sebagai normal' : 'Setel sebagai urgensi'}
             className={`flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px] ${
               isUrgent 
@@ -157,9 +158,9 @@ export default function CreateComplaintForm({
               <div className="h-9 w-9 bg-amber-500/20 text-amber-600 dark:text-amber-400 rounded-lg flex items-center justify-center shrink-0 border border-amber-500/20">
                 <ShieldAlert size={18} />
               </div>
-              <div className="space-y-0.5">
+              <div className="space-y-0.5 pr-10">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Profil Anda Belum Lengkap</h4>
-                <p className="text-[10px] text-amber-700/80 dark:text-amber-400/80 leading-relaxed font-medium pr-6">
+                <p className="text-xs text-amber-800/90 dark:text-amber-300/90 leading-relaxed font-medium">
                   Beberapa data penting (NIK, No. HP, Alamat) belum terisi. Anda tetap bisa melapor untuk keadaan darurat, namun mohon lengkapi profil di <Link href="/dashboard/settings" className="font-bold underline hover:text-amber-900 dark:hover:text-amber-200">Pengaturan</Link> nantinya.
                 </p>
               </div>
@@ -167,10 +168,10 @@ export default function CreateComplaintForm({
             <button 
               type="button" 
               onClick={() => setDismissedWarning(true)}
-              className="text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 p-1.5 rounded-lg transition-colors absolute right-4 top-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl transition-colors absolute right-2 top-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               aria-label="Tutup Peringatan"
             >
-              <X size={16} />
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
         )}
@@ -190,9 +191,10 @@ export default function CreateComplaintForm({
               
               {/* Category Selector */}
               <div className="space-y-2">
-                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pilih Kategori Sektor</label>
+                <label htmlFor="category-parent" className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider block">Pilih Kategori Sektor</label>
                 <div className="relative">
                   <select
+                    id="category-parent"
                     value={selectedParent}
                     onChange={(e) => {
                       setSelectedParent(e.target.value)
@@ -204,8 +206,7 @@ export default function CreateComplaintForm({
                         }
                       }
                     }}
-                    aria-label="Pilih kategori masalah"
-                    className="w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 pr-10 text-sm font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors cursor-pointer appearance-none"
+                    className="w-full min-h-[44px] bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 pr-10 text-sm font-medium text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors cursor-pointer appearance-none"
                   >
                     <option value="">Pilih Kategori...</option>
                     {categories.map((cat) => (
@@ -218,8 +219,8 @@ export default function CreateComplaintForm({
 
               {/* Title Input */}
               <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <label htmlFor="title" className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Judul Aduan</label>
+                <div className="flex flex-wrap justify-between items-center gap-2">
+                  <label htmlFor="title" className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Judul Aduan</label>
                   {suggestedCategory && selectedParent !== suggestedCategory && (
                     <button 
                       type="button" 
@@ -232,9 +233,9 @@ export default function CreateComplaintForm({
                           setSelectedChildId('')
                         }
                       }}
-                      className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-1 rounded-lg hover:bg-emerald-100 transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-h-[32px]"
+                      className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-3 py-2 rounded-xl hover:bg-emerald-100 transition-colors flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 min-h-[44px]"
                     >
-                      <Lightbulb aria-hidden="true" size={12} /> Saran Sektor: {(suggestedCategory).toUpperCase()} (Terapkan)
+                      <Lightbulb aria-hidden="true" size={14} /> Saran Sektor: {(suggestedCategory).toUpperCase()} (Terapkan)
                     </button>
                   )}
                 </div>
@@ -294,39 +295,40 @@ export default function CreateComplaintForm({
                 </p>
               </div>
               
-              <div 
-                onClick={() => fileInputRef.current?.click()}
-                role="button"
-                tabIndex={0}
-                aria-label="Unggah foto bukti laporan"
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') fileInputRef.current?.click() }}
-                className={`relative group min-h-[220px] cursor-pointer border-2 border-dashed rounded-xl transition-all flex flex-col items-center justify-center overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
-                  preview 
-                    ? 'border-blue-600 bg-blue-50/40 dark:bg-blue-950/20 shadow-sm' 
-                    : 'border-slate-300 dark:border-slate-700 hover:border-blue-600 bg-slate-50/60 dark:bg-slate-800/30 hover:bg-blue-50/30'
-                }`}
-              >
-                {preview ? (
-                  <>
-                    <Image
-                      src={preview}
-                      alt="Pratinjau foto bukti"
-                      width={800}
-                      height={224}
-                      unoptimized
-                      className="w-full h-56 object-cover"
-                    />
-                    <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-                      <button 
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); removePreview(); }}
-                        className="bg-white text-rose-600 min-h-[44px] px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 text-xs font-bold hover:bg-rose-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-                      >
-                        <X aria-hidden="true" size={16} /> Ganti Foto
-                      </button>
-                    </div>
-                  </>
-                ) : (
+              {preview ? (
+                <div className="relative group min-h-[220px] border-2 border-blue-600 bg-blue-50/40 dark:bg-blue-950/20 shadow-sm rounded-xl overflow-hidden">
+                  <Image
+                    src={preview}
+                    alt="Pratinjau foto bukti"
+                    width={800}
+                    height={224}
+                    unoptimized
+                    className="w-full h-56 object-cover"
+                  />
+                  <div className="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold hover:bg-blue-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 flex items-center gap-1.5"
+                    >
+                      <Camera aria-hidden="true" size={15} /> Ganti Foto
+                    </button>
+                    <button
+                      type="button"
+                      onClick={removePreview}
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold hover:bg-rose-600 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 flex items-center gap-1.5"
+                    >
+                      <X aria-hidden="true" size={15} /> Hapus Foto
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  aria-label="Unggah foto bukti laporan"
+                  className="w-full group min-h-[220px] cursor-pointer border-2 border-dashed rounded-xl transition-all flex flex-col items-center justify-center overflow-hidden border-slate-300 dark:border-slate-700 hover:border-blue-600 bg-slate-50/60 dark:bg-slate-800/30 hover:bg-blue-50/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                >
                   <div className="text-center p-6 space-y-3">
                     <div className="h-12 w-12 bg-blue-50 dark:bg-blue-950/50 rounded-xl flex items-center justify-center text-blue-700 dark:text-blue-400 mx-auto shadow-sm border border-blue-200/60 dark:border-blue-900/40 group-hover:scale-105 transition-transform">
                       <Camera aria-hidden="true" size={22} />
@@ -338,16 +340,16 @@ export default function CreateComplaintForm({
                       <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                         Format JPG, PNG, atau WebP (Maksimal 5MB)
                       </p>
-                      {fileError && (
-                        <p className="text-xs font-bold text-rose-600 dark:text-rose-400 mt-2 max-w-[260px] mx-auto leading-relaxed">
-                          {fileError}
-                        </p>
-                      )}
                     </div>
                   </div>
-                )}
-                <input ref={fileInputRef} name="image" type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
-              </div>
+                </button>
+              )}
+              <input ref={fileInputRef} name="image" type="file" className="hidden" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleFileChange} />
+              {fileError && (
+                <p role="alert" className="text-xs font-bold text-rose-600 dark:text-rose-400 leading-relaxed">
+                  {fileError}
+                </p>
+              )}
             </div>
 
             {/* Location & Metadata */}
@@ -429,7 +431,7 @@ export default function CreateComplaintForm({
             </SubmitButton>
           </div>
         </form>
-      </main>
+      </div>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 export default function Loading() {
   return (
     <div className="min-h-screen bg-brand-canvas-soft text-brand-ink font-sans pb-32">
-      <main className="max-w-7xl mx-auto p-4 md:p-8 lg:p-10 space-y-8 md:space-y-12 animate-pulse">
+      <div className="max-w-7xl mx-auto p-4 md:p-8 lg:p-10 space-y-8 md:space-y-12 animate-pulse">
 
         {/* Header: back button + eyebrow + title + subtitle + avatar initial */}
         <section className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -67,7 +67,7 @@ export default function Loading() {
           <div className="w-full max-w-sm h-11 bg-brand-hairline rounded-lg"></div>
           <div className="mt-6 h-2.5 w-56 bg-brand-hairline rounded"></div>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

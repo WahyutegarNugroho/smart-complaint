@@ -31,12 +31,12 @@ export default async function MapPage({
   }))
 
   return (
-    <div className="h-[calc(100vh-1px)] flex flex-col bg-slate-50 dark:bg-slate-950">
-      <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 md:px-6 py-3.5 flex items-center justify-between shrink-0 shadow-xs">
+    <div className="h-[100dvh] flex flex-col bg-slate-50 dark:bg-slate-950">
+      <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 md:px-6 py-3 flex items-center justify-between shrink-0 shadow-xs">
         <div className="flex items-center gap-3">
           <Link
             href={complaintId ? `/dashboard/complaint/${complaintId}` : '/dashboard'}
-            className="h-10 w-10 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="h-11 w-11 min-h-[44px] min-w-[44px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-blue-800 hover:border-blue-300 dark:hover:border-blue-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             aria-label={complaintId ? 'Kembali ke detail pengaduan' : 'Kembali ke beranda pengaduan'}
           >
             <ArrowLeft size={18} />

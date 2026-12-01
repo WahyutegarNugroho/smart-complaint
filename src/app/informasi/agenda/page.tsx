@@ -90,7 +90,8 @@ export default async function AgendaPage() {
                 return (
                   <article
                     key={item.id}
-                    className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3 hover:border-slate-300 transition-colors"
+                    id={`ann-${item.id}`}
+                    className="scroll-mt-28 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3 hover:border-slate-300 transition-colors"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span

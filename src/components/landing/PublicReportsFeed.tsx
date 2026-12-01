@@ -163,7 +163,7 @@ export default function PublicReportsFeed({ initialComplaints }: PublicReportsFe
                       className="object-cover transition-transform duration-300 hover:scale-105"
                     />
                   ) : (
-                    <div className="h-full w-full flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 bg-gradient-to-br from-blue-50/80 via-slate-50 to-slate-100 dark:from-slate-850 dark:via-slate-900 dark:to-slate-900 p-4 text-center select-none">
+                    <div className="h-full w-full flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 bg-gradient-to-br from-blue-50/80 via-slate-50 to-slate-100 dark:from-slate-800 dark:via-slate-900 dark:to-slate-900 p-4 text-center select-none">
                       <div className="h-10 w-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 flex items-center justify-center mb-1.5 shadow-sm">
                         <ShieldCheck size={20} />
                       </div>
@@ -240,7 +240,7 @@ export default function PublicReportsFeed({ initialComplaints }: PublicReportsFe
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 shrink-0 whitespace-nowrap ${
                         upvoteState.hasUpvoted
                           ? 'bg-blue-50 text-blue-800 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-700'
-                          : 'bg-slate-50 hover:bg-slate-100 text-slate-600 dark:bg-slate-800 dark:hover:bg-slate-750 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                          : 'bg-slate-50 hover:bg-slate-100 text-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
                       }`}
                       title="Klik untuk ikut memantau masalah ini"
                     >

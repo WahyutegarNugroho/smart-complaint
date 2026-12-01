@@ -58,7 +58,7 @@ export default function LandingNavbar() {
             </Link>
             <Link
               href="/register"
-              className="inline-flex items-center gap-1.5 px-4.5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition-all shadow-md shadow-emerald-600/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 shrink-0 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs transition-all shadow-md shadow-emerald-700/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 shrink-0 whitespace-nowrap cursor-pointer"
             >
               <Plus size={15} />
               <span>Buat Laporan</span>
@@ -118,9 +118,9 @@ export default function LandingNavbar() {
             <Link
               href="/register"
               onClick={() => setIsOpen(false)}
-              className="w-full text-center py-3 px-4 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 block"
+              className="w-full text-center py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-md shadow-emerald-700/20 block cursor-pointer"
             >
-              + Buat Pengaduan Baru
+              Buat Pengaduan Baru
             </Link>
           </div>
         </div>

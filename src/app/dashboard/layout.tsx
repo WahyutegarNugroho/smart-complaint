@@ -74,17 +74,26 @@ export default async function DashboardLayout({
       {/* 📱 Desktop Sidebar */}
       <aside className="hidden md:flex w-72 bg-brand-canvas border-r border-slate-200 dark:border-slate-800 flex-col sticky top-0 h-screen transition-colors duration-500 no-print" role="navigation" aria-label="Navigasi sidebar">
 
-        {/* Logo Section - compact, no card wrapper */}
-        <div className="px-4 py-4 border-b border-slate-200 dark:border-slate-800">
-          <Link href="/dashboard" aria-label="SmartComplaint - Beranda" className="flex items-center gap-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg">
-            <div className="h-8 w-8 bg-blue-800 text-white rounded-lg flex items-center justify-center shadow-sm">
-              <ShieldCheck aria-hidden="true" size={18} />
+        {/* Logo Section & Desktop Utilities - compact, no card wrapper */}
+        <div className="border-b border-slate-200 dark:border-slate-800">
+          <div className="px-4 pt-4 pb-3">
+            <Link href="/dashboard" aria-label="SmartComplaint - Beranda" className="flex items-center gap-3 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg">
+              <div className="h-9 w-9 bg-blue-800 text-white rounded-xl flex items-center justify-center shadow-sm shrink-0">
+                <ShieldCheck aria-hidden="true" size={18} />
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-base tracking-tight text-brand-ink leading-none">SmartComplaint<span className="text-emerald-500">.</span></span>
+                <span className="text-[10px] font-medium text-slate-600 dark:text-slate-400 uppercase tracking-normal mt-0.5">Platform Pengaduan</span>
+              </div>
+            </Link>
+          </div>
+          <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 bg-slate-50/60 dark:bg-slate-900/40">
+            <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Notifikasi &amp; Tema</span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <NotificationDropdown notifications={notifications} />
+              <ThemeToggle />
             </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-bold text-base tracking-tight text-brand-ink leading-none truncate">SmartComplaint<span className="text-emerald-500">.</span></span>
-              <span className="text-[10px] font-medium text-brand-ink/50 uppercase tracking-normal">Platform Pengaduan</span>
-            </div>
-          </Link>
+          </div>
         </div>
 
         {/* Navigation Menu - flat, dense, no card wrappers */}
@@ -102,7 +111,7 @@ export default async function DashboardLayout({
           {/* Status Filters - compact with badges inline */}
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
             <div className="px-2 mb-1.5">
-              <span className="text-[10px] font-semibold text-brand-ink/40 uppercase tracking-normal">Status Laporan</span>
+              <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-normal">Status Laporan</span>
             </div>
             <SidebarLink
               href="/dashboard?status=PENDING"
@@ -137,7 +146,7 @@ export default async function DashboardLayout({
           {isAdmin && (
             <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
               <div className="px-2 mb-1.5">
-                <span className="text-[10px] font-semibold text-brand-ink/40 uppercase tracking-normal">Administrasi</span>
+                <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-normal">Administrasi</span>
               </div>
               <SidebarLink href="/dashboard/admin/users" label="Data Penduduk" iconNode={<Users size={16} />} />
               <SidebarLink href="/dashboard/admin/announcements" label="Pengumuman" iconNode={<Megaphone size={16} />} />
@@ -163,7 +172,7 @@ export default async function DashboardLayout({
           </Link>
 
           <form action={logout}>
-            <button type="submit" className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-500/10 hover:text-red-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
+            <button type="submit" className="w-full min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-500/10 hover:text-red-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
               <LogOut aria-hidden="true" size={14} />
               Keluar
             </button>
@@ -179,7 +188,7 @@ export default async function DashboardLayout({
       </div>
 
       {/* 📱 Mobile Top Bar */}
-      <header className="md:hidden bg-brand-canvas border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-40 transition-colors duration-500 no-print">
+      <header className="md:hidden bg-brand-canvas border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between sticky top-0 z-40 transition-colors duration-500 no-print">
         <div className="flex items-center gap-3">
           <div className="h-8 w-8 bg-blue-800 text-white rounded-lg flex items-center justify-center shadow-sm">
             <ShieldCheck aria-hidden="true" size={18} />
@@ -189,9 +198,13 @@ export default async function DashboardLayout({
         <div className="flex items-center gap-2">
           <NotificationDropdown notifications={notifications} />
           <ThemeToggle />
-          <div className="h-8 w-8 bg-blue-100 dark:bg-blue-950 border border-blue-200 dark:border-blue-900 rounded-lg flex items-center justify-center text-blue-800 dark:text-blue-300 font-bold text-[10px] transition-colors">
+          <Link
+            href="/dashboard/settings"
+            aria-label="Pengaturan profil akun"
+            className="min-h-[44px] min-w-[44px] bg-blue-100 dark:bg-blue-950 border border-blue-200 dark:border-blue-900 rounded-xl flex items-center justify-center text-blue-800 dark:text-blue-300 font-bold text-xs transition-colors hover:border-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
             {(profile.name || '?').charAt(0).toUpperCase()}
-          </div>
+          </Link>
         </div>
       </header>
 

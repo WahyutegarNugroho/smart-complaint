@@ -202,7 +202,7 @@ export default async function AdminUsersPage({
 
           {/* Pagination */}
           {totalUsers > PAGE_SIZE && (
-            <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850">
+            <div className="flex items-center justify-between px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
               <p className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
                 Menampilkan {(page - 1) * PAGE_SIZE + 1}-{Math.min(page * PAGE_SIZE, totalUsers)} dari {totalUsers}
               </p>

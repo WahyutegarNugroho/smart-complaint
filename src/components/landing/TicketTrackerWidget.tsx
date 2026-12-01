@@ -59,7 +59,7 @@ export default function TicketTrackerWidget() {
   return (
     <div className="w-full max-w-3xl mx-auto">
       {/* Floating Ticket Tracker Bar */}
-      <div className="rounded-[20px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 sm:p-2.5 shadow-xl shadow-slate-900/5 transition-all">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 sm:p-2.5 shadow-xl shadow-slate-900/5 transition-all">
         <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="relative flex-1 flex items-center">
             <div className="absolute left-3.5 text-slate-400 dark:text-slate-400 flex items-center justify-center pointer-events-none">
@@ -69,7 +69,7 @@ export default function TicketTrackerWidget() {
               type="text"
               value={ticketQuery}
               onChange={(e) => setTicketQuery(e.target.value.toUpperCase())}
-              placeholder="Sudah melapor? Masukkan Nomor Tiket (Contoh: LP-2026-XXXX)"
+              placeholder="Masukkan nomor tiket (misal: LP-2026-0001)"
               aria-label="Nomor Tiket Pengaduan"
               className="w-full h-12 pl-11 pr-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 focus:border-blue-600 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 text-sm font-mono tracking-wide text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:font-sans transition-all"
             />

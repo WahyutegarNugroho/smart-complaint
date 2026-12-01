@@ -38,14 +38,16 @@ export default function SidebarLink({
 
   // Evaluate active status safely
   const active = wantedStatus
-    ? pathname === basePath && searchParams && searchParams.get('status') === wantedStatus
-    : pathname === basePath
+    ? pathname === basePath && searchParams?.get('status') === wantedStatus
+    : href === '/dashboard'
+      ? pathname === '/dashboard' && !searchParams?.get('status')
+      : pathname === basePath
 
   return (
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+      className={`w-full min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
         active
           ? `${activeClassName}`
           : `text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800/60 ${className}`

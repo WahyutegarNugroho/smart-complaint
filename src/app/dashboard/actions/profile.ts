@@ -4,18 +4,27 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import prisma from '@/lib/prisma'
 import { validateString, validateNIK, validatePhone, validateRTRW } from '@/lib/validate'
-import { isRedirectError } from '@/lib/redirect-guard'
+import { isNextControlFlowError, logServerError, mapPrismaError } from '@/lib/errors'
 import { getAuthenticatedUser } from '@/lib/auth'
 
-export async function updateProfile(formData: FormData) {
-  const { user } = await getAuthenticatedUser()
+export type ProfileFormState = {
+  error?: string
+} | null
 
+export async function updateProfile(
+  _prevState: ProfileFormState,
+  formData: FormData
+): Promise<ProfileFormState> {
   try {
+    const { user } = await getAuthenticatedUser()
+
     const profile = await prisma.profile.findUnique({
       where: { userId: user.id },
       select: { id: true }
     })
-    if (!profile) throw new Error('profile_not_found')
+    if (!profile) {
+      return { error: 'Profil akun Anda tidak ditemukan di sistem.' }
+    }
 
     const name = formData.get('name') as string
     const nik = (formData.get('nik') as string || '').trim() || null
@@ -34,7 +43,7 @@ export async function updateProfile(formData: FormData) {
     const errRW = validateRTRW(rw, 'RW')
 
     if (errName || errNIK || errPhone || errRT || errRW) {
-      redirect(`/dashboard/settings?error=${encodeURIComponent(errName || errNIK || errPhone || errRT || errRW || '')}`)
+      return { error: errName || errNIK || errPhone || errRT || errRW || 'Data profil belum valid.' }
     }
 
     await prisma.profile.update({
@@ -53,8 +62,8 @@ export async function updateProfile(formData: FormData) {
     revalidatePath('/dashboard/settings')
     redirect('/dashboard/settings?message=Profil berhasil diperbarui')
   } catch (err) {
-    console.error('UpdateProfile Error:', err)
-    if (isRedirectError(err)) throw err;
-    redirect('/dashboard/settings?error=system_error')
+    if (isNextControlFlowError(err)) throw err
+    logServerError('actions.updateProfile', err)
+    return { error: mapPrismaError(err).userMessage }
   }
 }

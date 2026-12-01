@@ -109,11 +109,13 @@ export default function ResponseItem({ res, currentProfileId, isAdmin }: Respons
           {(canEdit || canDelete) && !isEditing && (
             <div className="relative">
                 <button 
+                  type="button"
                   onClick={() => setShowMenu(!showMenu)}
+                  aria-expanded={showMenu}
                   aria-label="Opsi tanggapan"
-                  className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all opacity-0 group-hover/item:opacity-100 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all opacity-85 sm:opacity-75 sm:group-hover/item:opacity-100 focus-visible:opacity-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
-                  <MoreVertical size={14} />
+                  <MoreVertical size={15} aria-hidden="true" />
                 </button>
                
                  {showMenu && (
@@ -124,23 +126,23 @@ export default function ResponseItem({ res, currentProfileId, isAdmin }: Respons
                        onClick={() => setShowMenu(false)}
                        aria-label="Tutup menu tanggapan"
                      />
-                     <div className={`absolute top-full mt-1 w-32 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg z-20 overflow-hidden ${isOfficer ? 'left-0' : 'right-0'}`}>
+                     <div className={`absolute top-full mt-1 w-36 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg z-20 overflow-hidden ${isOfficer ? 'left-0' : 'right-0'}`}>
                        {canEdit && (
                          <button 
                            type="button"
                            onClick={() => { setContent(res.content); setErrorMsg(null); setIsEditing(true); setShowMenu(false); }}
-                           className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                           className="w-full min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                          >
-                           <Edit2 size={12} /> Edit
+                           <Edit2 size={13} aria-hidden="true" /> Edit
                          </button>
                        )}
                         {canDelete && (
                           <button 
                             type="button"
                             onClick={() => { setShowDeleteModal(true); setShowMenu(false); }}
-                           className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+                           className="w-full min-h-[44px] flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
                          >
-                           {isDeleting ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />} Hapus
+                           {isDeleting ? <Loader2 size={13} className="animate-spin" aria-hidden="true" /> : <Trash2 size={13} aria-hidden="true" />} Hapus
                          </button>
                        )}
                      </div>
@@ -153,7 +155,7 @@ export default function ResponseItem({ res, currentProfileId, isAdmin }: Respons
           {errorMsg && (
             <div role="alert" className="w-full p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300 font-medium flex items-center justify-between gap-2">
               <span>{errorMsg}</span>
-              <button type="button" onClick={() => setErrorMsg(null)} aria-label="Tutup pesan kesalahan" className="text-rose-600 dark:text-rose-300 hover:text-rose-800 p-1 cursor-pointer">&times;</button>
+              <button type="button" onClick={() => setErrorMsg(null)} aria-label="Tutup pesan kesalahan" className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-rose-600 dark:text-rose-300 hover:text-rose-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">&times;</button>
             </div>
           )}
 
@@ -172,7 +174,7 @@ export default function ResponseItem({ res, currentProfileId, isAdmin }: Respons
                   type="button"
                   onClick={() => { setContent(res.content); setErrorMsg(null); setIsEditing(false); }}
                   aria-label="Batal edit"
-                  className="min-h-[40px] min-w-[40px] p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors cursor-pointer flex items-center justify-center"
+                  className="min-h-[44px] min-w-[44px] p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition-colors cursor-pointer flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   <X size={16} />
                 </button>
@@ -181,7 +183,7 @@ export default function ResponseItem({ res, currentProfileId, isAdmin }: Respons
                   onClick={handleEdit}
                   disabled={isSaving}
                   aria-label="Simpan edit"
-                  className="min-h-[40px] min-w-[40px] p-2 rounded-xl bg-blue-800 text-white hover:bg-blue-900 transition-opacity flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] min-w-[44px] p-2 rounded-xl bg-blue-800 text-white hover:bg-blue-900 transition-opacity flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   {isSaving ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
                 </button>

@@ -22,7 +22,7 @@ export default function MasyarakatDashboardLayout({ profile, successMessage, err
       {successMessage && <SuccessToast message={successMessage} />}
       {errorMessage && <ErrorToast message={errorMessage} />}
 
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
         
         {/* ⚠️ UNVERIFIED ACCOUNT ALERT BANNER */}
         {!profile.isVerified && (
@@ -65,7 +65,7 @@ export default function MasyarakatDashboardLayout({ profile, successMessage, err
         </section>
 
         {children}
-      </main>
+      </div>
     </div>
   )
 }

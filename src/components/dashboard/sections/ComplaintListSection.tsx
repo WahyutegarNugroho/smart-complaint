@@ -83,7 +83,8 @@ export default async function ComplaintListSection({ profileId, isWarga, searchP
               <>
                 <Link 
                   href={`/dashboard${prefix}`} 
-                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                  aria-current={!currentStatus ? 'page' : undefined}
+                  className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                     !currentStatus 
                       ? 'bg-white dark:bg-slate-900 text-blue-800 dark:text-blue-400 shadow-sm border border-slate-200/80 dark:border-slate-700/80' 
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
@@ -102,7 +103,8 @@ export default async function ComplaintListSection({ profileId, isWarga, searchP
                     <Link
                       key={t.id}
                       href={`/dashboard?${p.toString()}`}
-                      className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      aria-current={currentStatus === t.id ? 'page' : undefined}
+                      className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                         currentStatus === t.id 
                           ? 'bg-white dark:bg-slate-900 text-blue-800 dark:text-blue-400 shadow-sm border border-slate-200/80 dark:border-slate-700/80' 
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
@@ -184,9 +186,9 @@ export default async function ComplaintListSection({ profileId, isWarga, searchP
         {rw && <input type="hidden" name="rw" value={rw} />}
         {rawPageSize && <input type="hidden" name="pageSize" value={rawPageSize} />}
         <div className="sm:col-span-2 lg:col-span-4">
-          <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 ml-1">Kategori Sektor</label>
+          <label htmlFor="filter-category" className="block text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1 ml-1">Kategori Sektor</label>
           <div className="relative">
-            <select name="category" defaultValue={categoryFilter || ''} aria-label="Filter kategori" className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 pr-9 text-xs font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-blue-600 transition-all appearance-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+            <select id="filter-category" name="category" defaultValue={categoryFilter || ''} className="w-full min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 pr-9 text-xs font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-blue-600 transition-all appearance-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
               <option value="">Semua Kategori</option>
               {categoryOptions.map((cat) => (
                 <option key={cat.id} value={cat.slug}>{cat.name}</option>
@@ -196,22 +198,34 @@ export default async function ComplaintListSection({ profileId, isWarga, searchP
           </div>
         </div>
         <div className="sm:col-span-1 lg:col-span-3">
-          <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 ml-1">Dari Tanggal</label>
-          <input name="fromDate" type="date" defaultValue={fromDate || ''} aria-label="Dari tanggal" className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-blue-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
+          <label htmlFor="filter-from-date" className="block text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1 ml-1">Dari Tanggal</label>
+          <input id="filter-from-date" name="fromDate" type="date" defaultValue={fromDate || ''} className="w-full min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-blue-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
         </div>
         <div className="sm:col-span-1 lg:col-span-3">
-          <label className="block text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 ml-1">Sampai Tanggal</label>
-          <input name="toDate" type="date" defaultValue={toDate || ''} aria-label="Sampai tanggal" className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-blue-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
+          <label htmlFor="filter-to-date" className="block text-[10px] font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1 ml-1">Sampai Tanggal</label>
+          <input id="filter-to-date" name="toDate" type="date" defaultValue={toDate || ''} className="w-full min-h-[44px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2 text-xs font-mono font-medium text-slate-800 dark:text-slate-200 outline-none focus:border-blue-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" />
         </div>
         <div className="sm:col-span-2 lg:col-span-2 flex items-center gap-2">
-          <button type="submit" className="w-full sm:w-auto flex-1 px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white rounded-lg text-xs font-semibold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[36px]">
+          <button type="submit" className="w-full sm:w-auto flex-1 px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white rounded-lg text-xs font-semibold shadow-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px]">
             <Filter aria-hidden="true" size={13} /> Terapkan Filter
           </button>
-          {(categoryFilter || fromDate || toDate) && (
-            <a href={`/dashboard${currentStatus ? `?status=${currentStatus}` : ''}${searchQuery ? `&q=${searchQuery}` : ''}${rt ? `&rt=${rt}` : ''}${rw ? `&rw=${rw}` : ''}`} className="px-3 py-2 text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg min-h-[36px] flex items-center justify-center">
-              Reset
-            </a>
-          )}
+          {(categoryFilter || fromDate || toDate) && (() => {
+            const resetParams = new URLSearchParams()
+            if (currentStatus) resetParams.set('status', currentStatus)
+            if (searchQuery) resetParams.set('q', searchQuery)
+            if (rt) resetParams.set('rt', rt)
+            if (rw) resetParams.set('rw', rw)
+            if (rawPageSize) resetParams.set('pageSize', rawPageSize)
+            const resetQs = resetParams.toString()
+            return (
+              <Link
+                href={`/dashboard${resetQs ? `?${resetQs}` : ''}`}
+                className="px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg min-h-[44px] flex items-center justify-center border border-slate-200 dark:border-slate-700"
+              >
+                Reset
+              </Link>
+            )
+          })()}
         </div>
       </form>
 
@@ -285,10 +299,16 @@ export default async function ComplaintListSection({ profileId, isWarga, searchP
                     </span>
                   </div>
 
-                  <div className="hidden md:flex items-center gap-2">
+                  <div className="hidden md:flex items-center gap-1.5 flex-wrap">
                     <span className={`text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider border transition-colors ${STATUS_BADGE_CLASSES[item.status as keyof typeof STATUS_BADGE_CLASSES] || STATUS_BADGE_CLASSES.PENDING}`}>
                       {STATUS_LABELS[item.status as keyof typeof STATUS_LABELS] || 'Menunggu'}
                     </span>
+                    {item.isUrgent && item.status !== 'COMPLETED' && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 uppercase tracking-wider">
+                        <Zap aria-hidden="true" size={10} fill="currentColor" />
+                        Prioritas
+                      </span>
+                    )}
                   </div>
 
                   <div className="hidden md:flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-mono tabular-nums text-xs font-semibold">
@@ -378,7 +398,9 @@ export default async function ComplaintListSection({ profileId, isWarga, searchP
                 <Link
                   key={i}
                   href={buildPaginationUrl(pageNum, { currentStatus, searchQuery, categoryFilter, fromDate, toDate, rt, rw, pageSize }, 12)}
-                  className={`h-10 w-10 rounded-xl flex items-center justify-center text-xs font-bold font-mono tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px] min-w-[44px] ${
+                  aria-current={currentPage === pageNum ? 'page' : undefined}
+                  aria-label={`Halaman ${pageNum}`}
+                  className={`h-11 w-11 rounded-xl flex items-center justify-center text-xs font-bold font-mono tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px] min-w-[44px] ${
                     currentPage === pageNum
                       ? 'bg-blue-800 text-white shadow-sm'
                       : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -393,7 +415,8 @@ export default async function ComplaintListSection({ profileId, isWarga, searchP
             {currentPage < totalPages && (
               <Link
                 href={buildPaginationUrl(currentPage + 1, { currentStatus, searchQuery, categoryFilter, fromDate, toDate, rt, rw, pageSize }, 12)}
-                className="h-10 px-4 rounded-xl flex items-center justify-center text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px]"
+                aria-label="Halaman berikutnya"
+                className="h-11 px-4 rounded-xl flex items-center justify-center text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px]"
               >
                 Selanjutnya →
               </Link>

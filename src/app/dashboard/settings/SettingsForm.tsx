@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useActionState, useState } from 'react'
 import Link from 'next/link'
-import { User, Shield, Phone, Home, Save } from 'lucide-react'
+import { User, Shield, Phone, Home, Save, AlertCircle } from 'lucide-react'
 import SubmitButton from '@/components/SubmitButton'
+import type { ProfileFormState } from '@/app/dashboard/actions'
 
 interface SettingsFormProps {
   profile: {
@@ -14,12 +15,17 @@ interface SettingsFormProps {
     rw: string | null
     address: string | null
   }
-  action: (formData: FormData) => Promise<void>
+  action: (prevState: ProfileFormState, formData: FormData) => Promise<ProfileFormState>
 }
 
 export default function SettingsForm({ profile, action }: SettingsFormProps) {
+  const [state, formAction] = useActionState<ProfileFormState, FormData>(action, null)
+  const [name, setName] = useState(profile.name)
   const [nik, setNik] = useState(profile.nik || '')
   const [phone, setPhone] = useState(profile.phone || '')
+  const [rt, setRt] = useState(profile.rt || '')
+  const [rw, setRw] = useState(profile.rw || '')
+  const [address, setAddress] = useState(profile.address || '')
 
   const handleNikChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const cleanValue = e.target.value.replace(/\D/g, '').slice(0, 16)
@@ -39,7 +45,7 @@ export default function SettingsForm({ profile, action }: SettingsFormProps) {
   }
 
   return (
-    <form action={action} className="space-y-6">
+    <form action={formAction} className="space-y-6">
       <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -55,7 +61,8 @@ export default function SettingsForm({ profile, action }: SettingsFormProps) {
                   id="settings-name"
                   name="name"
                   type="text"
-                  defaultValue={profile.name}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   required
                   className="block w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl pl-11 pr-4 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-colors"
                 />
@@ -114,7 +121,8 @@ export default function SettingsForm({ profile, action }: SettingsFormProps) {
                 id="settings-rt"
                 name="rt"
                 type="text"
-                defaultValue={profile.rt || ''}
+                value={rt}
+                onChange={(e) => setRt(e.target.value)}
                 placeholder="001"
                 inputMode="numeric"
                 className="block w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono tabular-nums font-bold text-center text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-colors"
@@ -128,7 +136,8 @@ export default function SettingsForm({ profile, action }: SettingsFormProps) {
                 id="settings-rw"
                 name="rw"
                 type="text"
-                defaultValue={profile.rw || ''}
+                value={rw}
+                onChange={(e) => setRw(e.target.value)}
                 placeholder="001"
                 inputMode="numeric"
                 className="block w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono tabular-nums font-bold text-center text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition-colors"
@@ -147,7 +156,8 @@ export default function SettingsForm({ profile, action }: SettingsFormProps) {
                 id="settings-address"
                 name="address"
                 rows={3}
-                defaultValue={profile.address || ''}
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
                 placeholder="Sebutkan Blok dan Nomor Rumah Anda..."
                 className="block w-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl pl-11 pr-4 py-3 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none resize-none leading-relaxed transition-colors"
               />
@@ -155,6 +165,19 @@ export default function SettingsForm({ profile, action }: SettingsFormProps) {
           </div>
         </div>
       </div>
+
+      {state?.error && (
+        <div
+          role="alert"
+          className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-xl p-4 flex items-start gap-3 text-rose-800 dark:text-rose-200 shadow-xs text-xs"
+        >
+          <AlertCircle aria-hidden="true" size={18} className="shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+          <div className="space-y-0.5">
+            <p className="font-bold">Profil belum dapat disimpan</p>
+            <p className="font-medium leading-relaxed">{state.error}</p>
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3">
         <Link 

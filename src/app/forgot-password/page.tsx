@@ -2,7 +2,7 @@
 
 import React, { use } from 'react';
 import Link from 'next/link';
-import { Megaphone, ArrowRight, Mail, ArrowLeft } from 'lucide-react';
+import { Megaphone, ArrowRight, Mail, ArrowLeft, AlertCircle } from 'lucide-react';
 import { resetPassword } from '@/app/auth/actions';
 import SubmitButton from '@/components/SubmitButton';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -59,10 +59,10 @@ export default function ForgotPasswordPage({
           </div>
         </div>
 
-        <form action={resetPassword} className="space-y-4.5 text-left">
+        <form action={resetPassword} className="space-y-4 text-left">
           {error && (
-            <div className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3.5 text-xs font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5">
-              <div className="h-2 w-2 bg-red-600 rounded-full mt-1.5 shrink-0" />
+            <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3.5 text-xs font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5">
+              <AlertCircle aria-hidden="true" size={16} className="shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
               <span>{error}</span>
             </div>
           )}

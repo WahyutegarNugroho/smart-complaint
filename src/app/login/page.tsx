@@ -13,6 +13,7 @@ import {
   Clock,
   ArrowLeft,
   AlertTriangle,
+  AlertCircle,
 } from 'lucide-react';
 import { login } from '@/app/auth/actions';
 import SubmitButton from '@/components/SubmitButton';
@@ -172,9 +173,9 @@ export default function LoginPage({
             </SubmitButton>
           </div>
         ) : (
-          <form action={login} className="space-y-4.5">
+          <form action={login} className="space-y-4">
             {message && (
-              <div className="rounded-xl bg-blue-50 dark:bg-blue-950/50 p-3.5 text-xs font-semibold text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900/40 flex items-start gap-2.5">
+              <div role="status" className="rounded-xl bg-blue-50 dark:bg-blue-950/50 p-3.5 text-xs font-semibold text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-900/40 flex items-start gap-2.5">
                 <div className="h-2 w-2 bg-blue-700 dark:bg-blue-400 rounded-full mt-1.5 shrink-0" />
                 <span>{message}</span>
               </div>
@@ -182,6 +183,7 @@ export default function LoginPage({
 
             {showRemaining && (
               <div
+                role="status"
                 className={`rounded-xl p-3.5 text-xs font-semibold flex items-start gap-2.5 border ${
                   remainingNum > 3
                     ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/40'
@@ -190,7 +192,7 @@ export default function LoginPage({
                     : 'bg-red-50 dark:bg-red-950/50 text-red-800 dark:text-red-300 border-red-200 dark:border-red-900/40'
                 }`}
               >
-                <AlertTriangle size={15} className="shrink-0 mt-0.5" />
+                <AlertTriangle size={15} aria-hidden="true" className="shrink-0 mt-0.5" />
                 <div>
                   <span>Sisa percobaan login: {remainingNum}</span>
                   <span className="block text-[11px] mt-0.5 opacity-80">
@@ -201,8 +203,8 @@ export default function LoginPage({
             )}
 
             {error && error !== 'locked' && (
-              <div className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3.5 text-xs font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5">
-                <div className="h-2 w-2 bg-red-600 rounded-full mt-1.5 shrink-0" />
+              <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3.5 text-xs font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5">
+                <AlertCircle aria-hidden="true" size={16} className="shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
                 <span>{error}</span>
               </div>
             )}

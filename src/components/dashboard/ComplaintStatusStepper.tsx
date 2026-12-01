@@ -27,17 +27,18 @@ interface ComplaintStatusStepperProps {
 }
 
 export default function ComplaintStatusStepper({ currentStatus, createdAt, responses }: ComplaintStatusStepperProps) {
-  
-  // Ambil respons pertama untuk waktu penanganan dimulai
-  const firstResponse = responses.length > 0 ? responses[0] : null;
-  // Ambil respons terakhir (asumsi jika status COMPLETED, respons terakhir adalah penutup)
-  const lastResponse = responses.length > 0 ? responses[responses.length - 1] : null;
+  const staffResponses = responses.filter(
+    (r) => r.officer?.role === 'ADMIN' || r.officer?.role === 'PETUGAS'
+  )
+  const firstStaffResponse = staffResponses.length > 0 ? staffResponses[0] : null
+  const lastStaffResponse = staffResponses.length > 0 ? staffResponses[staffResponses.length - 1] : null
+  const lastResponse = responses.length > 0 ? responses[responses.length - 1] : null
 
   const steps = [
     { 
       id: Status.PENDING, 
       label: 'Laporan Dikirim', 
-      desc: 'Menunggu Verifikasi',
+      desc: currentStatus === Status.PENDING ? 'Menunggu Verifikasi' : 'Terverifikasi',
       icon: Send,
       date: createdAt,
       person: null
@@ -45,18 +46,29 @@ export default function ComplaintStatusStepper({ currentStatus, createdAt, respo
     { 
       id: Status.PROCESSING, 
       label: 'Penanganan', 
-      desc: firstResponse ? 'Sedang Ditindaklanjuti' : 'Menunggu Petugas',
+      desc:
+        currentStatus === Status.PENDING
+          ? 'Menunggu Penanganan Petugas'
+          : currentStatus === Status.PROCESSING
+            ? 'Sedang Ditindaklanjuti'
+            : 'Telah Ditindaklanjuti',
       icon: Activity,
-      date: firstResponse ? firstResponse.createdAt : null,
-      person: firstResponse?.officer?.name || null
+      date: currentStatus !== Status.PENDING ? firstStaffResponse?.createdAt ?? null : null,
+      person: currentStatus !== Status.PENDING ? firstStaffResponse?.officer?.name ?? null : null
     },
     { 
       id: Status.COMPLETED, 
       label: 'Selesai', 
       desc: currentStatus === Status.COMPLETED ? 'Laporan Ditutup' : 'Belum Selesai',
       icon: CheckCircle2,
-      date: currentStatus === Status.COMPLETED && lastResponse ? lastResponse.createdAt : null,
-      person: currentStatus === Status.COMPLETED && lastResponse?.officer?.name ? lastResponse.officer.name : null
+      date:
+        currentStatus === Status.COMPLETED
+          ? (lastStaffResponse?.createdAt ?? lastResponse?.createdAt ?? null)
+          : null,
+      person:
+        currentStatus === Status.COMPLETED && lastStaffResponse?.officer?.name
+          ? lastStaffResponse.officer.name
+          : null
     }
   ]
 
@@ -76,9 +88,9 @@ export default function ComplaintStatusStepper({ currentStatus, createdAt, respo
     <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
       <h2 className="text-sm font-bold text-slate-900 dark:text-white mb-6">Status Penanganan</h2>
       
-      <div className="relative pl-3 space-y-8">
+      <div className="relative pl-3 space-y-8 isolate">
         {/* Vertical Line */}
-        <div className="absolute left-[23px] top-[24px] bottom-[24px] w-0.5 bg-slate-200 dark:bg-slate-800 -z-10" />
+        <div className="absolute left-[29px] top-5 bottom-5 w-0.5 bg-slate-200 dark:bg-slate-700 z-0" aria-hidden="true" />
         
         {steps.map((step) => {
           const status = getStepStatus(step.id)
@@ -87,7 +99,7 @@ export default function ComplaintStatusStepper({ currentStatus, createdAt, respo
           const Icon = isCompleted ? Check : step.icon
 
           return (
-            <div key={step.id} className="flex gap-4 relative">
+            <div key={step.id} className="flex gap-4 relative z-10">
               <div 
                 className={`shrink-0 h-9 w-9 mt-0.5 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
                   isCompleted 

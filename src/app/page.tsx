@@ -107,7 +107,7 @@ export default async function LandingPage() {
                     className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition-all shadow-md shadow-emerald-700/20 active:scale-95 cursor-pointer shrink-0"
                   >
                     <Plus size={18} />
-                    <span>+ Buat Pengaduan Baru</span>
+                    <span>Buat Pengaduan Baru</span>
                   </Link>
 
                   <Link
@@ -249,14 +249,14 @@ export default async function LandingPage() {
           </div>
 
           {/* Single Unified Ledger Strip with Clean Dividers (No 4 Floating Cards) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden text-left">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden text-left divide-y divide-slate-200 dark:divide-slate-800 sm:divide-y-0 sm:divide-x">
             
             {/* Ledger Item 1: Total */}
             <div className="p-6 space-y-1">
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
                 Total Laporan Masuk
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono font-bold text-slate-900 dark:text-white block tracking-tight">
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-slate-900 dark:text-white block tracking-tight">
                 {totalReports}
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
@@ -265,11 +265,11 @@ export default async function LandingPage() {
             </div>
 
             {/* Ledger Item 2: Active */}
-            <div className="p-6 space-y-1">
+            <div className="p-6 space-y-1 border-l border-slate-200 dark:border-slate-800 sm:border-l-0">
               <span className="text-xs font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wider block">
                 Sedang Ditangani
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono font-bold text-amber-600 dark:text-amber-400 block tracking-tight">
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-amber-600 dark:text-amber-400 block tracking-tight">
                 {processingReports}
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
@@ -282,7 +282,7 @@ export default async function LandingPage() {
               <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider block">
                 Tingkat Penyelesaian
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono font-bold text-emerald-600 dark:text-emerald-400 block tracking-tight">
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-emerald-600 dark:text-emerald-400 block tracking-tight">
                 {completedReports > 0 ? `${successRate}%` : '100%'}
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
@@ -291,11 +291,11 @@ export default async function LandingPage() {
             </div>
 
             {/* Ledger Item 4: Response Time */}
-            <div className="p-6 space-y-1">
+            <div className="p-6 space-y-1 border-l border-slate-200 dark:border-slate-800 sm:border-l-0">
               <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">
                 Rata-rata Waktu Respons
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono font-bold text-blue-800 dark:text-blue-400 block tracking-tight">
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-blue-800 dark:text-blue-400 block tracking-tight">
                 {formattedResponseTime}
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
@@ -323,8 +323,10 @@ export default async function LandingPage() {
 
           {/* Connected Process Timeline Pipeline (No isolated card boxes) */}
           <div className="relative">
-            {/* Horizontal Track Line */}
+            {/* Horizontal Track Line for Desktop */}
             <div className="hidden lg:block absolute top-7 left-12 right-12 h-0.5 bg-slate-200 dark:bg-slate-800 z-0" />
+            {/* Vertical Track Line for Mobile */}
+            <div className="md:hidden absolute top-7 bottom-7 left-7 w-0.5 bg-slate-200 dark:bg-slate-800 z-0" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10 text-left">
               
@@ -445,7 +447,8 @@ export default async function LandingPage() {
                 <Link
                   key={idx}
                   href={`/register?category=${cat.slug}`}
-                  className="py-5 px-4 sm:px-6 flex items-start justify-between gap-4 group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-left"
+                  aria-label={`Buat laporan untuk sektor ${cat.title}`}
+                  className="py-5 px-4 sm:px-6 flex items-start justify-between gap-4 group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-inset"
                 >
                   <div className="space-y-1">
                     <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-800 dark:group-hover:text-blue-400 transition-colors flex items-center gap-2">
@@ -456,7 +459,7 @@ export default async function LandingPage() {
                     </p>
                   </div>
                   <span className="text-xs font-semibold text-blue-800 dark:text-blue-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 shrink-0 pt-0.5">
-                    Lapor <ArrowRight size={12} />
+                    Lapor <ArrowRight size={12} aria-hidden="true" />
                   </span>
                 </Link>
               ))}
@@ -468,7 +471,8 @@ export default async function LandingPage() {
                 <Link
                   key={idx}
                   href={`/register?category=${cat.slug}`}
-                  className="py-5 px-4 sm:px-6 flex items-start justify-between gap-4 group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-left"
+                  aria-label={`Buat laporan untuk sektor ${cat.title}`}
+                  className="py-5 px-4 sm:px-6 flex items-start justify-between gap-4 group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-inset"
                 >
                   <div className="space-y-1">
                     <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-800 dark:group-hover:text-blue-400 transition-colors flex items-center gap-2">
@@ -479,7 +483,7 @@ export default async function LandingPage() {
                     </p>
                   </div>
                   <span className="text-xs font-semibold text-blue-800 dark:text-blue-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 shrink-0 pt-0.5">
-                    Lapor <ArrowRight size={12} />
+                    Lapor <ArrowRight size={12} aria-hidden="true" />
                   </span>
                 </Link>
               ))}
@@ -551,16 +555,16 @@ export default async function LandingPage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs tracking-wider uppercase transition-all shadow-md shadow-emerald-600/30 active:scale-95 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 shrink-0 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition-all shadow-md shadow-emerald-700/20 active:scale-95 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 shrink-0 whitespace-nowrap cursor-pointer"
               >
-                <Plus size={16} />
+                <Plus size={18} />
                 <span>Buat Pengaduan Baru</span>
               </Link>
               <Link
                 href="/informasi/darurat"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg border border-white/25 text-white hover:bg-white/10 font-semibold text-xs tracking-wider uppercase transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 shrink-0 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-xl border border-white/30 hover:border-white/60 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-all text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 shrink-0 whitespace-nowrap cursor-pointer"
               >
-                <PhoneCall size={14} />
+                <PhoneCall size={16} />
                 <span>Hotline 24 Jam</span>
               </Link>
             </div>

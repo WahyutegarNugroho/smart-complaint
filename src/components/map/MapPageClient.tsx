@@ -280,22 +280,25 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
             />
             {filters.search && (
               <button
+                type="button"
                 onClick={() => setFilters((f) => ({ ...f, search: '' }))}
-                className="h-9 w-9 min-h-[36px] min-w-[36px] rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
                 aria-label="Hapus pencarian"
               >
-                <X size={15} />
+                <X size={16} aria-hidden="true" />
               </button>
             )}
           </div>
 
           {/* Filter toggle */}
-          <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between">
+          <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-1.5 flex items-center justify-between">
             <button
+              type="button"
+              aria-expanded={showFilters}
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-blue-800 dark:hover:text-blue-400 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg cursor-pointer"
+              className="min-h-[44px] px-2 -mx-2 flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-blue-800 dark:hover:text-blue-400 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg cursor-pointer"
             >
-              <Filter size={15} />
+              <Filter size={15} aria-hidden="true" />
               Filter
               {activeFilterCount > 0 && (
                 <span className="bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-200 dark:border-blue-800">
@@ -303,7 +306,7 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
                 </span>
               )}
             </button>
-            <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400">
               {filteredCount} dari {complaints.length} titik
             </span>
           </div>
@@ -312,18 +315,20 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
           {showFilters && (
             <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-3.5 space-y-3.5">
               <div>
-                <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block mb-1.5">
                   Status Penanganan
-                </label>
+                </span>
                 <div className="flex flex-wrap gap-1.5">
                   {['', 'PENDING', 'PROCESSING', 'COMPLETED'].map((s) => (
                     <button
+                      type="button"
                       key={s}
+                      aria-pressed={filters.status === s}
                       onClick={() => setFilters((f) => ({ ...f, status: s }))}
-                      className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer ${
+                      className={`min-h-[44px] text-xs font-bold px-3.5 py-2 rounded-xl border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer ${
                         filters.status === s
                           ? 'bg-blue-800 text-white border-blue-800 shadow-sm'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-300'
+                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-300'
                       }`}
                     >
                       {s ? STATUS_LABELS[s as keyof typeof STATUS_LABELS] || s : 'Semua'}
@@ -333,14 +338,14 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
               </div>
 
               <div>
-                <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">
+                <label htmlFor="map-filter-category" className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block mb-1.5">
                   Kategori Masalah
                 </label>
                 <select
+                  id="map-filter-category"
                   value={filters.categoryId}
                   onChange={(e) => setFilters((f) => ({ ...f, categoryId: e.target.value }))}
-                  className="w-full text-sm font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  aria-label="Filter kategori"
+                  className="w-full min-h-[44px] text-sm font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-slate-900 dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   <option value="">Semua Kategori</option>
                   {categories.map((cat) => (
@@ -356,7 +361,7 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-[1000] max-w-[95vw]">
+      <div className="absolute bottom-24 md:bottom-4 left-1/2 -translate-x-1/2 z-[1000] max-w-[95vw]">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl px-4 py-2.5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Layers size={15} className="text-slate-400 shrink-0" />
           {(Object.entries(STATUS_HEX) as [string, string][]).map(([status, color]) => (
@@ -370,7 +375,7 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
               </span>
             </div>
           ))}
-          <div className="w-px h-4 bg-slate-200 dark:bg-slate-750" />
+          <div className="w-px h-4 bg-slate-200 dark:bg-slate-700" />
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full bg-rose-600 inline-block animate-pulse shadow-xs" />
             <span className="text-xs font-bold text-rose-600 dark:text-rose-400">

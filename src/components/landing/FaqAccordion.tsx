@@ -59,7 +59,7 @@ export default function FaqAccordion() {
               id={`faq-btn-${index}`}
               aria-controls={`faq-panel-${index}`}
               onClick={() => toggle(index)}
-              className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 focus-visible:ring-inset"
+              className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 focus-visible:ring-inset"
               aria-expanded={isOpen}
             >
               <div className="flex items-center gap-3.5">

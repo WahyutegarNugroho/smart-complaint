@@ -11,6 +11,7 @@ import {
   Eye,
   EyeOff,
   ArrowLeft,
+  AlertCircle,
 } from 'lucide-react';
 import { signup } from '@/app/auth/actions';
 import SubmitButton from '@/components/SubmitButton';
@@ -69,10 +70,10 @@ export default function RegisterPage({
           </div>
         </div>
 
-        <form action={signup} className="space-y-4.5 text-left">
+        <form action={signup} className="space-y-4 text-left">
           {error && (
-            <div className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3.5 text-xs font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5">
-              <div className="h-2 w-2 bg-red-600 rounded-full mt-1.5 shrink-0" />
+            <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/40 p-3.5 text-xs font-semibold text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900/50 flex items-start gap-2.5">
+              <AlertCircle aria-hidden="true" size={16} className="shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
               <span>{error}</span>
             </div>
           )}
@@ -160,7 +161,7 @@ export default function RegisterPage({
               type="checkbox"
               id="terms"
               required
-              className="h-4.5 w-4.5 rounded border-slate-300 dark:border-slate-700 text-blue-800 focus:ring-blue-600 cursor-pointer mt-0.5"
+              className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-blue-800 focus:ring-blue-600 cursor-pointer mt-0.5"
             />
             <label
               htmlFor="terms"

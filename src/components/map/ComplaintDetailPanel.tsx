@@ -74,11 +74,14 @@ export default function ComplaintDetailPanel({ complaint, onClose, userRole }: C
       />
       <div
         ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="map-detail-panel-title"
         tabIndex={-1}
         className="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl z-[1001] overflow-y-auto transition-transform duration-300 focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
         <div className="sticky top-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-5 py-4 flex items-center justify-between z-10">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white truncate pr-2">Detail Laporan</h2>
+          <h2 id="map-detail-panel-title" className="text-base font-bold text-slate-900 dark:text-white truncate pr-2">Detail Laporan</h2>
           <button
             onClick={onClose}
             className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 shrink-0 cursor-pointer"

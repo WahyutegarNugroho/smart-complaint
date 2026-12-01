@@ -46,16 +46,16 @@ export default function ResponseFileHandler() {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5 flex-wrap">
         {preview && (
-          <div className="relative inline-block group">
-            <div className="h-10 w-10 rounded-lg overflow-hidden border border-blue-500/40 shadow-sm relative">
+          <div className="flex items-center gap-1.5">
+            <div className="h-11 w-11 rounded-xl overflow-hidden border border-blue-500/40 shadow-sm relative shrink-0">
               <Image
                 src={preview}
                 alt="Pratinjau foto tanggapan"
                 fill
                 unoptimized
-                sizes="40px"
+                sizes="44px"
                 className="object-cover"
               />
             </div>
@@ -63,16 +63,16 @@ export default function ResponseFileHandler() {
               type="button"
               onClick={clearFile}
               aria-label="Hapus lampiran foto"
-              className="absolute -top-1.5 -right-1.5 h-5 w-5 bg-rose-600 text-white rounded-full flex items-center justify-center shadow-md hover:bg-rose-700 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-rose-500"
+              className="min-h-[44px] min-w-[44px] rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 flex items-center justify-center hover:bg-rose-600 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
             >
-              <X size={10} />
+              <X size={16} aria-hidden="true" />
             </button>
           </div>
         )}
 
         <label
           aria-label="Lampirkan foto tanggapan"
-          className={`min-h-[40px] px-3.5 rounded-xl flex items-center gap-2 transition-all border cursor-pointer text-xs font-bold select-none focus-within:ring-2 focus-within:ring-blue-600 ${
+          className={`min-h-[44px] px-3.5 rounded-xl flex items-center gap-2 transition-all border cursor-pointer text-xs font-bold select-none focus-within:ring-2 focus-within:ring-blue-600 ${
             preview
               ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800'
               : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-blue-800 dark:hover:text-blue-400 border-slate-200 dark:border-slate-700 hover:border-blue-300'
@@ -84,7 +84,7 @@ export default function ResponseFileHandler() {
             type="file"
             name="responseImage"
             ref={fileInputRef}
-            className="hidden"
+            className="sr-only"
             accept="image/jpeg,image/png,image/webp,image/gif"
             onChange={handleFileChange}
           />
