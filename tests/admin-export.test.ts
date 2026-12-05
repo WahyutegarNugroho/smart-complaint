@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sanitizeSpreadsheetValue } from '@/lib/admin-export'
+import { sanitizeSpreadsheetValue } from '@/lib/spreadsheet'
 
 describe('sanitizeSpreadsheetValue (LOW formula injection protection)', () => {
   it('neutralizes formula trigger prefixes with a leading apostrophe', () => {
