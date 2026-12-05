@@ -13,13 +13,11 @@ export type ProfileResponse =
 export const getCachedProfile = cache(async (): Promise<ProfileResponse> => {
   try {
     const supabase = await createClient()
-    const { data: { user }, error: authError } = await supabase.auth.getUser()
-    
-    if (authError || !user) {
-      console.log('[getCachedProfile] unauthenticated:', authError?.message)
+    const { data: { user } } = await supabase.auth.getUser()
+
+    if (!user) {
       return { profile: null, user: null, status: 'UNAUTHENTICATED' }
     }
-    console.log('[getCachedProfile] user found:', user.id)
 
     let profile = await prisma.profile.findUnique({
       where: { userId: user.id },
@@ -41,7 +39,6 @@ export const getCachedProfile = cache(async (): Promise<ProfileResponse> => {
     })
 
     if (!profile) {
-      console.log('[getCachedProfile] profile not found, creating...')
       profile = await prisma.profile.create({
         data: {
           userId: user.id,
@@ -65,9 +62,6 @@ export const getCachedProfile = cache(async (): Promise<ProfileResponse> => {
           updatedAt: true,
         }
       })
-      console.log('[getCachedProfile] profile created:', profile.id)
-    } else {
-      console.log('[getCachedProfile] profile loaded:', profile.id, profile.role)
     }
 
     return { profile, user, status: 'AUTHENTICATED' }

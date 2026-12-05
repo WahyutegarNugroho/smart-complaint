@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server'
+import { extractClientIp } from '@/lib/client-ip'
 import { checkLoginAttempt } from '@/lib/login-rate-limit'
 import { logServerError } from '@/lib/errors'
 
 export async function GET(request: Request) {
   try {
-    const ip = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+    const ip = extractClientIp(request.headers)
     const result = await checkLoginAttempt(ip)
     return NextResponse.json(result)
   } catch (err) {

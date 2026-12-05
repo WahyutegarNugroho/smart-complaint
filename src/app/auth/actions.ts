@@ -6,58 +6,72 @@ import { headers } from 'next/headers'
 import { createClient } from '@/utils/supabase/server'
 import prisma from '@/lib/prisma'
 import { validateString } from '@/lib/validate'
+import { extractClientIp } from '@/lib/client-ip'
+import { checkRateLimit } from '@/lib/rate-limit'
 import { checkLoginAttempt, recordFailedAttempt, resetLoginAttempts } from '@/lib/login-rate-limit'
 import { isNextControlFlowError, logServerError, mapAuthError, mapPrismaError } from '@/lib/errors'
 
 export async function login(formData: FormData) {
-  console.log('[LOGIN] action started')
   const supabase = await createClient()
   const headerList = await headers()
-  const ip = headerList.get('x-real-ip') || headerList.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
-  console.log('[LOGIN] ip:', ip)
+  const ip = extractClientIp(headerList)
 
-  const check = await checkLoginAttempt(ip)
-  console.log('[LOGIN] rate-limit check:', check)
-  if (check.locked) {
-    console.log('[LOGIN] locked, redirecting')
-    redirect('/login?error=locked&remaining=' + check.remainingSeconds)
+  const rawEmail = formData.get('email')
+  const rawPassword = formData.get('password')
+  if (typeof rawEmail !== 'string' || typeof rawPassword !== 'string') {
+    redirect('/login?error=' + encodeURIComponent('Email dan kata sandi wajib diisi.'))
   }
 
   const data = {
-    email: formData.get('email') as string,
-    password: formData.get('password') as string,
+    email: rawEmail.trim(),
+    password: rawPassword,
   }
-  console.log('[LOGIN] attempting signIn for:', data.email)
+  if (!data.email || !data.password) {
+    redirect('/login?error=' + encodeURIComponent('Email dan kata sandi wajib diisi.'))
+  }
+
+  const check = await checkLoginAttempt(ip, data.email)
+  if (check.locked) {
+    redirect('/login?error=locked&remaining=' + check.remainingSeconds)
+  }
 
   const { error } = await supabase.auth.signInWithPassword(data)
 
   if (error) {
     logServerError('auth.login', error)
-    const result = await recordFailedAttempt(ip)
+    const result = await recordFailedAttempt(ip, data.email)
     if (result.locked) {
       redirect('/login?error=locked&remaining=' + result.remainingSeconds)
     }
     redirect('/login?error=' + encodeURIComponent(mapAuthError(error.message)) + '&remainingAttempts=' + result.remainingAttempts)
   }
 
-  console.log('[LOGIN] auth success, resetting rate limit')
-  await resetLoginAttempts(ip)
+  await resetLoginAttempts(ip, data.email)
 
   // 🔄 Force session refresh to ensure cookies are set
-  const { data: { user }, error: userError } = await supabase.auth.getUser()
-  console.log('[LOGIN] getUser after login:', user?.id, userError?.message)
+  await supabase.auth.getUser()
 
   revalidatePath('/', 'layout')
-  console.log('[LOGIN] redirecting to /dashboard')
   redirect('/dashboard')
 }
 
 export async function signup(formData: FormData) {
+  const headerList = await headers()
+  const ip = extractClientIp(headerList)
+  const rl = await checkRateLimit(ip, { keyPrefix: 'signup', max: 5, windowMs: 60_000 })
+  if (!rl.allowed) {
+    redirect('/register?error=' + encodeURIComponent(`Terlalu banyak percobaan pendaftaran. Silakan coba lagi dalam ${rl.retryAfter} detik.`))
+  }
+
   const supabase = await createClient()
 
-  const email = formData.get('email') as string
-  const fullName = formData.get('full_name') as string
-  const password = formData.get('password') as string
+  const rawEmail = formData.get('email')
+  const rawFullName = formData.get('full_name')
+  const rawPassword = formData.get('password')
+
+  const email = typeof rawEmail === 'string' ? rawEmail.trim() : ''
+  const fullName = typeof rawFullName === 'string' ? rawFullName.trim() : ''
+  const password = typeof rawPassword === 'string' ? rawPassword : ''
 
   // 📝 Input Validation
   const errName = validateString(fullName, 'Nama lengkap', 100)
@@ -70,8 +84,6 @@ export async function signup(formData: FormData) {
   if (!password || password.length < 6) {
     redirect('/register?error=' + encodeURIComponent('Password minimal 6 karakter'))
   }
-
-  console.log('Signup attempt')
 
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -88,11 +100,8 @@ export async function signup(formData: FormData) {
     redirect('/register?error=' + encodeURIComponent(mapAuthError(error.message)))
   }
 
-  console.log('Signup Auth Success')
-
   if (data.user) {
     try {
-      console.log('Attempting Prisma upsert...')
       await prisma.profile.upsert({
         where: { userId: data.user.id },
         update: { username: email, name: fullName },
@@ -103,7 +112,6 @@ export async function signup(formData: FormData) {
           role: 'MASYARAKAT'
         }
       })
-      console.log(`Prisma upsert Success`)
     } catch (dbError: unknown) {
       if (isNextControlFlowError(dbError)) throw dbError;
       logServerError('auth.signup.profileUpsert', dbError)
@@ -123,19 +131,25 @@ export async function signup(formData: FormData) {
 
   // If session is null, it means email confirmation is required
   if (!data.session) {
-    console.log('Signup complete - Email confirmation required')
     redirect('/login?message=' + encodeURIComponent('Pendaftaran Berhasil! Silahkan cek email Anda untuk verifikasi akun sebelum login.'))
   }
 
-  console.log('Signup complete - Redirecting to dashboard')
   revalidatePath('/', 'layout')
   redirect('/dashboard')
 }
 
 export async function resetPassword(formData: FormData) {
+  const headerList = await headers()
+  const ip = extractClientIp(headerList)
+  const rl = await checkRateLimit(ip, { keyPrefix: 'reset-password', max: 3, windowMs: 60_000 })
+  if (!rl.allowed) {
+    redirect('/forgot-password?error=' + encodeURIComponent(`Terlalu banyak permintaan reset kata sandi. Silakan coba lagi dalam ${rl.retryAfter} detik.`))
+  }
+
   const supabase = await createClient()
 
-  const email = formData.get('email') as string
+  const rawEmail = formData.get('email')
+  const email = typeof rawEmail === 'string' ? rawEmail.trim() : ''
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     redirect('/forgot-password?error=' + encodeURIComponent('Email tidak valid'))
   }

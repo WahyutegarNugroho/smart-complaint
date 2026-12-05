@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
-import { guardAdminExport } from '@/lib/admin-export'
+import { guardAdminExport, sanitizeSpreadsheetValue } from '@/lib/admin-export'
 import { apiErrorResponse, logServerError, mapPrismaError, parsePositiveLimit } from '@/lib/errors'
 import { Readable } from 'stream'
 
 function escapeCsvField(value: string): string {
-  const dangerous = /^[=+\-@\t]/
-  const escaped = value.replace(/"/g, '""')
-  return `"${dangerous.test(value) ? '\t' : ''}${escaped}"`
+  const safeValue = sanitizeSpreadsheetValue(value)
+  return `"${safeValue.replace(/"/g, '""')}"`
 }
 
 function* generateCsvRows(complaints: Array<{ id: string; createdAt: Date; author: { name: string | null } | null; title: string; category: string; content: string | null; location: string; rt: string | null; rw: string | null; status: string; isUrgent: boolean }>) {

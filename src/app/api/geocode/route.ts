@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { rateLimit } from '@/lib/rate-limit'
+import { getAuthenticatedUserOptional } from '@/lib/auth'
 import { apiErrorResponse, logServerError } from '@/lib/errors'
 
 const NOMINATIM_BASE = 'https://nominatim.openstreetmap.org'
+const MAX_SEARCH_QUERY_LENGTH = 200
+const GEOCODE_TIMEOUT_MS = 5000
 
 async function proxyRequest(url: string): Promise<NextResponse> {
   try {
@@ -12,6 +15,7 @@ async function proxyRequest(url: string): Promise<NextResponse> {
         'Accept': 'application/json',
         'Accept-Language': 'id,en;q=0.9',
       },
+      signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS),
     })
 
     if (!response.ok) {
@@ -43,6 +47,11 @@ export async function GET(request: NextRequest) {
   const rl = await rateLimit(request, { keyPrefix: 'geocode', max: 10 })
   if (rl) return rl
 
+  const auth = await getAuthenticatedUserOptional()
+  if (!auth) {
+    return apiErrorResponse('UNAUTHORIZED', 'Sesi Anda telah berakhir. Silakan masuk ulang.', 401)
+  }
+
   const { searchParams } = new URL(request.url)
   const action = searchParams.get('action')
 
@@ -68,13 +77,21 @@ export async function GET(request: NextRequest) {
   }
 
   if (action === 'search') {
-    const q = searchParams.get('q')
+    const q = searchParams.get('q')?.trim() ?? ''
 
-    if (!q || q.trim().length < 3) {
+    if (q.length < 3) {
       return apiErrorResponse('VALIDATION_ERROR', 'Kata kunci pencarian minimal 3 karakter.', 400)
     }
 
-    const url = `${NOMINATIM_BASE}/search?format=json&q=${encodeURIComponent(q.trim())}&limit=5&accept-language=id&addressdetails=1`
+    if (q.length > MAX_SEARCH_QUERY_LENGTH) {
+      return apiErrorResponse(
+        'VALIDATION_ERROR',
+        `Kata kunci pencarian maksimal ${MAX_SEARCH_QUERY_LENGTH} karakter.`,
+        400
+      )
+    }
+
+    const url = `${NOMINATIM_BASE}/search?format=json&q=${encodeURIComponent(q)}&limit=5&accept-language=id&addressdetails=1`
     return proxyRequest(url)
   }
 

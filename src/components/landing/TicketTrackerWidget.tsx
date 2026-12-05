@@ -104,7 +104,7 @@ export default function TicketTrackerWidget() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="h-10 w-10 min-h-[40px] min-w-[40px] rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 aria-label="Tutup jendela"
               >
                 <X size={18} />

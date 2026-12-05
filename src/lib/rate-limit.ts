@@ -1,8 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { extractClientIp } from '@/lib/client-ip'
 
 // In-memory rate limit store. Note: each serverless instance has its own store.
 // For truly distributed rate limiting, use Redis/Vercel KV.
+const MAX_RATE_LIMIT_ENTRIES = 5000
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>()
+
+function pruneRateLimitStore(now: number): void {
+  for (const [entryKey, entry] of rateLimitStore.entries()) {
+    if (now > entry.resetAt) {
+      rateLimitStore.delete(entryKey)
+    }
+  }
+
+  while (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = rateLimitStore.keys().next().value
+    if (oldestKey === undefined) break
+    rateLimitStore.delete(oldestKey)
+  }
+}
 
 // Per-key mutex to prevent race conditions within the same process
 const keyLocks = new Map<string, Promise<void>>()
@@ -47,6 +63,12 @@ export async function checkRateLimit(
     const record = rateLimitStore.get(key)
 
     if (!record || now > record.resetAt) {
+      if (record) {
+        rateLimitStore.delete(key)
+      }
+      if (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+        pruneRateLimitStore(now)
+      }
       rateLimitStore.set(key, { count: 1, resetAt: now + windowMs })
       return { allowed: true }
     }
@@ -71,9 +93,7 @@ export async function rateLimit(
   request: NextRequest,
   config: Partial<RateLimitConfig> = {}
 ): Promise<NextResponse | null> {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    request.headers.get('x-real-ip') ||
-    'unknown'
+  const ip = extractClientIp(request.headers)
   const result = await checkRateLimit(ip, config)
 
   if (!result.allowed) {

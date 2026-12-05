@@ -91,7 +91,7 @@ export default function ComplaintDetailPanel({ complaint, onClose, userRole }: C
           </button>
         </div>
 
-        <div className="p-5 space-y-5">
+        <div className="p-5 pb-24 sm:pb-8 space-y-5">
           {canViewFull ? (
             <>
               {complaint.imageUrl && (

@@ -26,24 +26,33 @@ export async function updateProfile(
       return { error: 'Profil akun Anda tidak ditemukan di sistem.' }
     }
 
-    const name = formData.get('name') as string
-    const nik = (formData.get('nik') as string || '').trim() || null
-    const rawPhone = (formData.get('phone') as string || '').trim()
+    const rawName = formData.get('name')
+    const rawNik = formData.get('nik')
+    const rawPhoneInput = formData.get('phone')
+    const rawAddress = formData.get('address')
+    const rawRt = formData.get('rt')
+    const rawRw = formData.get('rw')
+
+    const name = typeof rawName === 'string' ? rawName.trim() : ''
+    const nik = typeof rawNik === 'string' ? rawNik.trim() || null : null
+    const rawPhone = typeof rawPhoneInput === 'string' ? rawPhoneInput.trim() : ''
     const normalizedPhone = rawPhone
       ? rawPhone.replace(/^\+62/, '0').replace(/^62/, '0')
       : ''
     const phone = normalizedPhone || null
-    const rt = formData.get('rt') as string
-    const rw = formData.get('rw') as string
+    const address = typeof rawAddress === 'string' ? rawAddress.trim() : ''
+    const rt = typeof rawRt === 'string' ? rawRt.trim() : ''
+    const rw = typeof rawRw === 'string' ? rawRw.trim() : ''
 
     const errName = validateString(name, 'Nama', 100)
     const errNIK = validateNIK(nik || '')
     const errPhone = validatePhone(normalizedPhone)
+    const errAddress = address ? validateString(address, 'Alamat', 500) : null
     const errRT = validateRTRW(rt, 'RT')
     const errRW = validateRTRW(rw, 'RW')
 
-    if (errName || errNIK || errPhone || errRT || errRW) {
-      return { error: errName || errNIK || errPhone || errRT || errRW || 'Data profil belum valid.' }
+    if (errName || errNIK || errPhone || errAddress || errRT || errRW) {
+      return { error: errName || errNIK || errPhone || errAddress || errRT || errRW || 'Data profil belum valid.' }
     }
 
     await prisma.profile.update({
@@ -52,7 +61,7 @@ export async function updateProfile(
         name,
         nik,
         phone,
-        address: formData.get('address') as string,
+        address: address || null,
         rt,
         rw,
       }

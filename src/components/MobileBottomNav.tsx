@@ -69,7 +69,7 @@ export default function MobileBottomNav({ role }: MobileBottomNavProps) {
   const isStaffOrAdmin = role === 'PETUGAS' || role === 'ADMIN'
 
   return (
-    <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[94%] max-w-[420px] z-[60]">
+    <div className="md:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[94%] max-w-[420px] z-[60]">
       <nav aria-label="Navigasi Bawah" className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-800 rounded-2xl px-2 py-1.5 flex items-center justify-around shadow-xl">
 
         {navItems.map((item, index) => {

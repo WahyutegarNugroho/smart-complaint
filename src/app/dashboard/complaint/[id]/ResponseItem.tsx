@@ -197,7 +197,7 @@ export default function ResponseItem({ res, currentProfileId, isAdmin }: Respons
           }`}>
             {res.content}
             {res.imageUrl && (
-              <div className="mt-3 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/60 relative aspect-video w-full min-w-[200px] sm:min-w-[300px]">
+              <div className="mt-3 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700/60 relative aspect-video w-full min-w-0 sm:min-w-[280px]">
                 <Image
                   src={res.imageUrl}
                   alt="Lampiran foto tanggapan"

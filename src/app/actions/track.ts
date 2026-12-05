@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers';
 import prisma from '@/lib/prisma';
+import { extractClientIp } from '@/lib/client-ip';
 import { checkRateLimit } from '@/lib/rate-limit';
 
 export interface PublicTicketStatus {
@@ -38,10 +39,7 @@ function maskName(name: string): string {
 
 export async function trackTicketStatus(rawTicketId: string): Promise<PublicTicketStatus> {
   const headerList = await headers();
-  const ip =
-    headerList.get('x-real-ip') ||
-    headerList.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    'unknown';
+  const ip = extractClientIp(headerList);
 
   const rl = await checkRateLimit(ip, { keyPrefix: 'track', max: 15, windowMs: 60_000 });
   if (!rl.allowed) {

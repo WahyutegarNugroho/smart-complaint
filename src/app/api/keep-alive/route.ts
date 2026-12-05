@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
+import { verifyBearerSecret } from '@/lib/cron-auth'
 import { apiErrorResponse, logServerError, mapPrismaError } from '@/lib/errors'
 
 // Pastikan route ini selalu dieksekusi secara dinamis dan tidak di-cache
@@ -13,7 +14,7 @@ export async function GET(request: Request) {
     return apiErrorResponse('INTERNAL_ERROR', 'Konfigurasi keep-alive belum tersedia.', 500)
   }
 
-  if (!authHeader || authHeader !== `Bearer ${cronSecret}`) {
+  if (!verifyBearerSecret(authHeader, cronSecret)) {
     return apiErrorResponse('UNAUTHORIZED', 'Akses tidak sah.', 401)
   }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { updateUserRole, toggleUserVerification, deleteUserAccount } from '@/app/dashboard/actions'
 import {
@@ -16,10 +16,72 @@ import {
 import ConfirmModal from '@/components/ConfirmModal'
 import type { AdminUserListItem } from '@/lib/dal/admin'
 
+function UserAccessControls({
+  user,
+  roleLabels,
+  fullWidth = false,
+}: {
+  user: AdminUserListItem
+  roleLabels: Record<string, string>
+  fullWidth?: boolean
+}) {
+  return (
+    <div
+      className={fullWidth ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' : 'flex flex-col gap-2'}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <form
+        action={async (formData) => {
+          try {
+            await updateUserRole(formData)
+          } catch (err) {
+            if (err instanceof Error && ('digest' in err) && (err as { digest: string }).digest.startsWith('NEXT_REDIRECT')) throw err
+          }
+        }}
+        className={fullWidth ? 'w-full' : 'inline-block'}
+      >
+        <input type="hidden" name="profileId" value={user.id} />
+        <div className={`relative ${fullWidth ? 'w-full' : 'inline-block'}`}>
+          <select
+            name="role"
+            defaultValue={user.role}
+            onChange={(e) => e.target.form?.requestSubmit()}
+            aria-label={`Ubah role ${user.name} menjadi ${roleLabels[user.role]}`}
+            className={`${fullWidth ? 'w-full' : ''} min-h-[44px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl pl-3 pr-8 py-2 text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 cursor-pointer transition-all appearance-none`}
+          >
+            <option value="MASYARAKAT">Warga</option>
+            <option value="PETUGAS">Petugas</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+          <ChevronDown size={14} className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+        </div>
+      </form>
+
+      <form action={toggleUserVerification} className={fullWidth ? 'w-full' : ''}>
+        <input type="hidden" name="profileId" value={user.id} />
+        <input type="hidden" name="isVerified" value={String(user.isVerified)} />
+        <button
+          type="submit"
+          className={`${fullWidth ? 'w-full justify-center' : ''} inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl border transition-all cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+            user.isVerified
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-900/60'
+              : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-900/60 hover:border-amber-300'
+          }`}
+          aria-label={user.isVerified ? `Batalkan verifikasi ${user.name}` : `Verifikasi ${user.name}`}
+        >
+          {user.isVerified ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
+          {user.isVerified ? 'Terverifikasi' : 'Belum Verifikasi'}
+        </button>
+      </form>
+    </div>
+  )
+}
+
 export default function UserRow({ user }: { user: AdminUserListItem }) {
   const [showModal, setShowModal] = useState(false)
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const deleteFormRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -59,19 +121,28 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
         role="button"
         aria-label={`Lihat detail ${user.name}`}
       >
-        <td className="px-5 sm:px-6 py-4">
-          <div className="flex items-center gap-3.5">
+        <td className="px-4 sm:px-6 py-4">
+          <div className="flex items-start sm:items-center gap-3">
             <div className="h-10 w-10 bg-blue-50 dark:bg-blue-950/50 rounded-xl flex items-center justify-center text-blue-800 dark:text-blue-300 shrink-0 font-bold border border-blue-200/60 dark:border-blue-900/40 text-sm">
               {user.name?.[0]?.toUpperCase() || '?'}
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
                 <p className="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-blue-800 dark:group-hover:text-blue-400 transition-colors">{user.name}</p>
                 {user.isVerified && (
                   <ShieldCheck size={15} className="text-emerald-600 dark:text-emerald-400 shrink-0" fill="currentColor" aria-label="Terverifikasi" />
                 )}
               </div>
               <p className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5">@{user.username}</p>
+              {/* Compact portrait metadata summary */}
+              <div className="sm:hidden flex flex-wrap items-center gap-1.5 mt-2">
+                <span className={`px-2 py-0.5 text-[10px] font-bold rounded-md uppercase tracking-wider border ${roleBadgeStyles[user.role] || roleBadgeStyles.MASYARAKAT}`}>
+                  {roleLabels[user.role] || user.role}
+                </span>
+                <span className="text-[10px] font-mono tabular-nums font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                  RT {user.rt || '-'}/RW {user.rw || '-'}
+                </span>
+              </div>
             </div>
           </div>
         </td>
@@ -82,51 +153,11 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
           </div>
         </td>
         <td className="hidden sm:table-cell px-5 sm:px-6 py-4">
-          <div className="flex flex-col gap-2" onClick={(e) => e.stopPropagation()}>
-            <form action={async (formData) => {
-              try {
-                await updateUserRole(formData)
-              } catch (err) {
-                if (err instanceof Error && ('digest' in err) && (err as { digest: string }).digest.startsWith('NEXT_REDIRECT')) throw err
-              }
-            }} className="inline-block">
-              <input type="hidden" name="profileId" value={user.id} />
-              <div className="relative inline-block">
-                <select
-                  name="role"
-                  defaultValue={user.role}
-                  onChange={(e) => e.target.form?.requestSubmit()}
-                  aria-label={`Ubah role ${user.name} menjadi ${roleLabels[user.role]}`}
-                  className="min-h-[36px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg pl-2.5 pr-7 py-1 text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 cursor-pointer transition-all appearance-none"
-                >
-                  <option value="MASYARAKAT">Warga</option>
-                  <option value="PETUGAS">Petugas</option>
-                  <option value="ADMIN">Admin</option>
-                </select>
-                <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-              </div>
-            </form>
-            <form action={toggleUserVerification}>
-              <input type="hidden" name="profileId" value={user.id} />
-              <input type="hidden" name="isVerified" value={String(user.isVerified)} />
-              <button
-                type="submit"
-                className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                  user.isVerified 
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-900/60' 
-                    : 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-900/60 hover:border-amber-300'
-                }`}
-                aria-label={user.isVerified ? `Batalkan verifikasi ${user.name}` : `Verifikasi ${user.name}`}
-              >
-                {user.isVerified ? <CheckCircle2 size={13} /> : <AlertCircle size={13} />}
-                {user.isVerified ? 'Terverifikasi' : 'Belum Verifikasi'}
-              </button>
-            </form>
-          </div>
+          <UserAccessControls user={user} roleLabels={roleLabels} />
         </td>
-        <td className="sticky right-0 pl-2 pr-5 sm:pl-4 sm:pr-6 py-4 text-right bg-white group-hover:bg-slate-50/80 dark:bg-slate-900 dark:group-hover:bg-slate-800/40 z-10 transition-colors" onClick={(e) => e.stopPropagation()}>
+        <td className="sticky right-0 pl-2 pr-4 sm:pl-4 sm:pr-6 py-4 text-right bg-white group-hover:bg-slate-50/80 dark:bg-slate-900 dark:group-hover:bg-slate-800/40 z-10 transition-colors" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-end gap-2">
-            <form action={deleteUserAccount}>
+            <form ref={deleteFormRef} action={deleteUserAccount}>
               <input type="hidden" name="profileId" value={user.id} />
               <button
                 type="button"
@@ -155,7 +186,10 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
         message={`Hapus akun pengguna "${user.name}" secara permanen? Seluruh data terkait akan dihapus dan tidak dapat dipulihkan.`}
         confirmLabel="Ya, Hapus Akun"
         variant="danger"
-        onConfirm={() => setShowDeleteModal(false)}
+        onConfirm={() => {
+          setShowDeleteModal(false)
+          deleteFormRef.current?.requestSubmit()
+        }}
         onCancel={() => setShowDeleteModal(false)}
       />
 
@@ -170,27 +204,27 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
 
           <div className="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/60">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 bg-blue-50 dark:bg-blue-950/60 rounded-xl flex items-center justify-center text-blue-800 dark:text-blue-300 border border-blue-200/60 dark:border-blue-900/40">
+            <div className="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/60">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="h-10 w-10 bg-blue-50 dark:bg-blue-950/60 rounded-xl flex items-center justify-center text-blue-800 dark:text-blue-300 border border-blue-200/60 dark:border-blue-900/40 shrink-0">
                   <User size={20} aria-hidden="true" />
                 </div>
-                <div>
-                  <h3 id="user-detail-title" className="text-base font-bold text-slate-900 dark:text-white leading-tight">Detail Profil Penduduk</h3>
-                  <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Informasi Kependudukan & Akses</p>
+                <div className="min-w-0">
+                  <h3 id="user-detail-title" className="text-base font-bold text-slate-900 dark:text-white leading-tight truncate">Detail Profil Penduduk</h3>
+                  <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider truncate">Informasi Kependudukan & Akses</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowModal(false)}
                 aria-label="Tutup detail pengguna"
-                className="h-10 w-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
               >
                 <X size={18} aria-hidden="true" />
               </button>
             </div>
 
             {/* Modal Content */}
-            <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+            <div className="p-5 sm:p-6 space-y-5 max-h-[70vh] overflow-y-auto">
 
               {/* Profile Summary Card */}
               <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 flex items-center gap-3.5">
@@ -207,9 +241,17 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
                       {roleLabels[user.role] || user.role}
                     </span>
                     <span className="text-slate-300 dark:text-slate-700">•</span>
-                    <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400">@{user.username}</span>
+                    <span className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 break-all">@{user.username}</span>
                   </div>
                 </div>
+              </div>
+
+              {/* Manage Role & Verification (accessible in portrait modal) */}
+              <div className="space-y-2 pt-1">
+                <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  Kelola Peran & Verifikasi
+                </p>
+                <UserAccessControls user={user} roleLabels={roleLabels} fullWidth />
               </div>
 
               {/* Info Definition List */}
@@ -244,10 +286,10 @@ export default function UserRow({ user }: { user: AdminUserListItem }) {
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 bg-slate-50/60 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+            <div className="px-5 sm:px-6 py-4 bg-slate-50/60 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex justify-end">
               <button
                 onClick={() => setShowModal(false)}
-                className="px-6 py-2.5 bg-blue-800 hover:bg-blue-900 active:bg-blue-950 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none min-h-[44px]"
+                className="w-full sm:w-auto px-6 py-2.5 bg-blue-800 hover:bg-blue-900 active:bg-blue-950 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-sm cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none min-h-[44px]"
               >
                 Tutup
               </button>

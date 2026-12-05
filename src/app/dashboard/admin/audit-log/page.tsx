@@ -63,7 +63,7 @@ export default async function AuditLogPage({
               <Link
                 href="/dashboard"
                 aria-label="Kembali ke Dashboard"
-                className="h-11 w-11 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <ArrowLeft size={18} aria-hidden="true" />
               </Link>
@@ -108,55 +108,86 @@ export default async function AuditLogPage({
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-separate border-spacing-0">
-                  <thead>
-                    <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
-                      <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tindakan</th>
-                      <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Detail</th>
-                      <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Oleh</th>
-                      <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Waktu</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                    {logs.map((log) => {
-                      const badgeCls = ACTION_BADGE_STYLES[log.action] || 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
-                      return (
-                        <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            <span className={`text-[10px] font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider border ${badgeCls}`}>
-                              {ACTION_LABELS[log.action] || log.action}
-                            </span>
-                          </td>
-                          <td className="px-5 py-4">
-                            <p className="text-xs font-medium text-slate-700 dark:text-slate-300 max-w-md truncate">
-                              {log.details}
-                            </p>
-                          </td>
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                              {log.admin?.name || 'Sistem'}
-                            </p>
-                          </td>
-                          <td className="px-5 py-4 whitespace-nowrap">
-                            <p className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                              {new Date(log.createdAt).toLocaleDateString('id-ID', {
-                                day: '2-digit', month: 'short', year: 'numeric',
-                                hour: '2-digit', minute: '2-digit'
-                              })}
-                            </p>
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                {/* Portrait Mobile Card Stack */}
+                <div className="md:hidden divide-y divide-slate-200 dark:divide-slate-800">
+                  {logs.map((log) => {
+                    const badgeCls = ACTION_BADGE_STYLES[log.action] || 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                    return (
+                      <article key={log.id} className="p-4 space-y-2.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className={`text-[10px] font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider border ${badgeCls}`}>
+                            {ACTION_LABELS[log.action] || log.action}
+                          </span>
+                          <time className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                            {new Date(log.createdAt).toLocaleDateString('id-ID', {
+                              day: '2-digit', month: 'short', year: 'numeric',
+                              hour: '2-digit', minute: '2-digit'
+                            })}
+                          </time>
+                        </div>
+                        <p className="text-xs font-medium text-slate-800 dark:text-slate-200 leading-relaxed break-words">
+                          {log.details}
+                        </p>
+                        <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                          Oleh: <span className="text-slate-800 dark:text-slate-200">{log.admin?.name || 'Sistem'}</span>
+                        </p>
+                      </article>
+                    )
+                  })}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-separate border-spacing-0">
+                    <thead>
+                      <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                        <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tindakan</th>
+                        <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Detail</th>
+                        <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Oleh</th>
+                        <th className="px-5 py-3.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Waktu</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                      {logs.map((log) => {
+                        const badgeCls = ACTION_BADGE_STYLES[log.action] || 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                        return (
+                          <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+                            <td className="px-5 py-4 whitespace-nowrap">
+                              <span className={`text-[10px] font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider border ${badgeCls}`}>
+                                {ACTION_LABELS[log.action] || log.action}
+                              </span>
+                            </td>
+                            <td className="px-5 py-4">
+                              <p className="text-xs font-medium text-slate-700 dark:text-slate-300 max-w-md truncate">
+                                {log.details}
+                              </p>
+                            </td>
+                            <td className="px-5 py-4 whitespace-nowrap">
+                              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                                {log.admin?.name || 'Sistem'}
+                              </p>
+                            </td>
+                            <td className="px-5 py-4 whitespace-nowrap">
+                              <p className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                                {new Date(log.createdAt).toLocaleDateString('id-ID', {
+                                  day: '2-digit', month: 'short', year: 'numeric',
+                                  hour: '2-digit', minute: '2-digit'
+                                })}
+                              </p>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
 
           {totalLogs > PAGE_SIZE && (
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <p className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
                 {totalLogs > 0 ? `Menampilkan ${(page - 1) * PAGE_SIZE + 1}-${Math.min(page * PAGE_SIZE, totalLogs)} dari ${totalLogs}` : ''}
               </p>

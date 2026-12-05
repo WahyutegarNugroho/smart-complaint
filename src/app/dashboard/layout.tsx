@@ -181,8 +181,8 @@ export default async function DashboardLayout({
       </aside>
 
       {/* 📱 Mobile Bottom Navigation */}
-      <div className="no-print">
-        <Suspense fallback={<div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[94%] max-w-[420px] h-[66px] bg-white border border-slate-200 rounded-2xl shadow-lg animate-pulse" />}>
+      <div className="md:hidden no-print">
+        <Suspense fallback={<div className="md:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[94%] max-w-[420px] h-[66px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-lg animate-pulse" />}>
           <MobileBottomNav role={profile.role} />
         </Suspense>
       </div>

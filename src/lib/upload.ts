@@ -1,6 +1,13 @@
+import { randomUUID } from 'node:crypto'
 import { createClient } from '@/utils/supabase/server'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+const MIME_TO_EXT: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+}
 const MAX_SIZE = 5 * 1024 * 1024
 const BUCKET = 'complaints'
 
@@ -64,9 +71,13 @@ export async function uploadImage(
   }
 
   try {
+    const safeExt = MIME_TO_EXT[file.type]
+    if (!safeExt) {
+      return { success: false, error: 'invalid_type' }
+    }
+
     const supabase = await createClient()
-    const fileExt = file.name?.split('.').pop() || 'jpg'
-    const fileName = `${prefix}-${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`
+    const fileName = `${prefix}-${Date.now()}-${randomUUID()}.${safeExt}`
     const filePath = `${userId}/${fileName}`
 
     const { error: uploadError } = await supabase.storage

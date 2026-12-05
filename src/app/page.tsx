@@ -249,56 +249,56 @@ export default async function LandingPage() {
           </div>
 
           {/* Single Unified Ledger Strip with Clean Dividers (No 4 Floating Cards) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden text-left divide-y divide-slate-200 dark:divide-slate-800 sm:divide-y-0 sm:divide-x">
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 overflow-hidden text-left lg:divide-x divide-slate-200 dark:divide-slate-800">
             
             {/* Ledger Item 1: Total */}
-            <div className="p-6 space-y-1">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 sm:p-6 space-y-1 border-b border-slate-200 dark:border-slate-800 lg:border-b-0">
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
                 Total Laporan Masuk
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-slate-900 dark:text-white block tracking-tight">
+              <span className="text-2xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-slate-900 dark:text-white block tracking-tight">
                 {totalReports}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block pt-1">
                 Seluruh laporan tercatat resmi
               </span>
             </div>
 
             {/* Ledger Item 2: Active */}
-            <div className="p-6 space-y-1 border-l border-slate-200 dark:border-slate-800 sm:border-l-0">
-              <span className="text-xs font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wider block">
+            <div className="p-4 sm:p-6 space-y-1 border-b border-l border-slate-200 dark:border-slate-800 lg:border-b-0 lg:border-l-0">
+              <span className="text-[11px] sm:text-xs font-semibold text-amber-800 dark:text-amber-400 uppercase tracking-wider block">
                 Sedang Ditangani
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-amber-600 dark:text-amber-400 block tracking-tight">
+              <span className="text-2xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-amber-600 dark:text-amber-400 block tracking-tight">
                 {processingReports}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block pt-1">
                 Tindak lanjut tim lapangan aktif
               </span>
             </div>
 
             {/* Ledger Item 3: Success Rate */}
-            <div className="p-6 space-y-1">
-              <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider block">
+            <div className="p-4 sm:p-6 space-y-1">
+              <span className="text-[11px] sm:text-xs font-semibold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider block">
                 Tingkat Penyelesaian
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-emerald-600 dark:text-emerald-400 block tracking-tight">
+              <span className="text-2xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-emerald-600 dark:text-emerald-400 block tracking-tight">
                 {completedReports > 0 ? `${successRate}%` : '100%'}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block pt-1">
                 {completedReports > 0 ? `${completedReports} aduan tuntas diperbaiki` : 'Target efektivitas penanganan'}
               </span>
             </div>
 
             {/* Ledger Item 4: Response Time */}
-            <div className="p-6 space-y-1 border-l border-slate-200 dark:border-slate-800 sm:border-l-0">
-              <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">
+            <div className="p-4 sm:p-6 space-y-1 border-l border-slate-200 dark:border-slate-800 lg:border-l-0">
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider block">
                 Rata-rata Waktu Respons
               </span>
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-blue-800 dark:text-blue-400 block tracking-tight">
+              <span className="text-2xl sm:text-4xl lg:text-5xl font-mono tabular-nums font-bold text-blue-800 dark:text-blue-400 block tracking-tight">
                 {formattedResponseTime}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 block pt-1">
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 block pt-1">
                 {averageResponseHours >= 48 ? 'Rata-rata verifikasi ke penuntasan' : 'Rata-rata verifikasi ke disposisi'}
               </span>
             </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Download, Users } from 'lucide-react'
+import { Download, History, Users } from 'lucide-react'
 import SuccessToast from '@/components/SuccessToast'
 import ErrorToast from '@/components/ErrorToast'
 
@@ -36,6 +36,13 @@ export default function AdminDashboardLayout({ profile, successMessage, errorMes
            </div>
            
            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+             <Link
+               href="/dashboard/admin/audit-log"
+               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px]"
+             >
+               <History size={16} className="text-slate-600 dark:text-slate-300" />
+               <span>Log Aktivitas</span>
+             </Link>
              <Link
                href="/dashboard/admin/export"
                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition-all shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 min-h-[44px]"

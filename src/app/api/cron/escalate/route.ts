@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { processEscalations } from '@/lib/escalation'
+import { verifyBearerSecret } from '@/lib/cron-auth'
 import { apiErrorResponse, logServerError, mapPrismaError } from '@/lib/errors'
 
 // Vercel Cron: */30 * * * *
@@ -13,7 +14,7 @@ export async function GET(request: Request) {
     return apiErrorResponse('INTERNAL_ERROR', 'Konfigurasi cron belum tersedia.', 500)
   }
 
-  if (!authHeader || authHeader !== `Bearer ${cronSecret}`) {
+  if (!verifyBearerSecret(authHeader, cronSecret)) {
     return apiErrorResponse('UNAUTHORIZED', 'Akses cron tidak sah.', 401)
   }
 

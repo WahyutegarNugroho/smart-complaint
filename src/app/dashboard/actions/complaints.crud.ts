@@ -196,10 +196,14 @@ export async function deleteComplaint(formData: FormData) {
       select: { id: true, role: true }
     })
 
-    const id = formData.get('id') as string
+    const rawId = formData.get('id')
+    const id = typeof rawId === 'string' ? rawId.trim() : ''
     if (!id) redirect('/dashboard?error=not_found')
 
-    const complaint = await prisma.complaint.findUnique({ where: { id }, select: { id: true, authorId: true } })
+    const complaint = await prisma.complaint.findUnique({
+      where: { id },
+      select: { id: true, authorId: true, status: true },
+    })
 
     if (!profile) redirect('/dashboard?error=unauthorized')
     if (!complaint) redirect('/dashboard?error=not_found')
@@ -208,7 +212,22 @@ export async function deleteComplaint(formData: FormData) {
       redirect('/dashboard?error=forbidden')
     }
 
-    await prisma.complaint.delete({ where: { id } })
+    if (profile.role !== 'ADMIN') {
+      if (complaint.status !== 'PENDING') {
+        redirect(`/dashboard/complaint/${id}?error=already_processed`)
+      }
+
+      const deleted = await prisma.complaint.deleteMany({
+        where: { id, authorId: profile.id, status: 'PENDING' },
+      })
+      if (deleted.count === 0) {
+        redirect(`/dashboard/complaint/${id}?error=already_processed`)
+      }
+    } else {
+      await prisma.complaint.delete({ where: { id } })
+    }
+
+    revalidatePath(`/dashboard/complaint/${id}`)
     revalidatePath('/dashboard')
     redirect('/dashboard?message=Laporan berhasil dihapus')
   } catch (err) {

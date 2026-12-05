@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react'
-import { MapContainer, TileLayer, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, ZoomControl, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet.markercluster'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
@@ -254,8 +254,9 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
         zoom={18}
         className="h-full w-full"
         scrollWheelZoom={true}
-        zoomControl={true}
+        zoomControl={false}
       >
+        <ZoomControl position="bottomright" />
         <MapContent
           complaints={complaints}
           filters={filters}
@@ -265,7 +266,7 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
       </MapContainer>
 
       {/* Floating Filter Bar */}
-      <div className="absolute top-3 left-3 right-14 md:left-4 md:right-auto md:w-84 z-[1000]">
+      <div className="absolute top-3 left-3 right-3 md:left-4 md:right-auto md:w-84 z-[1000]">
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
           {/* Search input */}
           <div className="flex items-center gap-2.5 px-4 py-3">
@@ -313,7 +314,7 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
 
           {/* Filter options */}
           {showFilters && (
-            <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-3.5 space-y-3.5">
+            <div className="border-t border-slate-100 dark:border-slate-800 px-4 py-3.5 space-y-3.5 max-h-[52vh] overflow-y-auto">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 block mb-1.5">
                   Status Penanganan
@@ -361,8 +362,8 @@ export default function MapPageClient({ complaints, categories, highlightedCompl
       </div>
 
       {/* Legend */}
-      <div className="absolute bottom-24 md:bottom-4 left-1/2 -translate-x-1/2 z-[1000] max-w-[95vw]">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl px-4 py-2.5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+      <div className="absolute bottom-3 md:bottom-4 left-1/2 -translate-x-1/2 z-[1000] max-w-[calc(100%-5rem)] md:max-w-[95vw]">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl px-3 sm:px-4 py-2 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
           <Layers size={15} className="text-slate-400 shrink-0" />
           {(Object.entries(STATUS_HEX) as [string, string][]).map(([status, color]) => (
             <div key={status} className="flex items-center gap-1.5">

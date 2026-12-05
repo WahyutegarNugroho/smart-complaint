@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
-import { guardAdminExport } from '@/lib/admin-export'
+import { guardAdminExport, sanitizeSpreadsheetValue } from '@/lib/admin-export'
 import { apiErrorResponse, logServerError, mapPrismaError, parsePositiveLimit } from '@/lib/errors'
 import ExcelJS from 'exceljs'
 
@@ -46,20 +46,20 @@ export async function GET(request: NextRequest) {
     ]
 
     const rows = complaints.map(c => ({
-      ID: c.id,
+      ID: sanitizeSpreadsheetValue(c.id),
       'Tanggal Dibuat': new Date(c.createdAt).toLocaleDateString('id-ID'),
-      Pelapor: c.author?.name || 'Anonim',
-      Judul: c.title,
-      Kategori: c.categoryRel?.name || c.category,
-      'Isi Laporan': (c.content || '').replace(/\n/g, ' '),
-      Lokasi: c.location,
+      Pelapor: sanitizeSpreadsheetValue(c.author?.name || 'Anonim'),
+      Judul: sanitizeSpreadsheetValue(c.title),
+      Kategori: sanitizeSpreadsheetValue(c.categoryRel?.name || c.category),
+      'Isi Laporan': sanitizeSpreadsheetValue((c.content || '').replace(/\n/g, ' ')),
+      Lokasi: sanitizeSpreadsheetValue(c.location),
       Lat: c.latitude ?? '',
       Lng: c.longitude ?? '',
-      RT: c.rt || '',
-      RW: c.rw || '',
-      Status: c.status,
+      RT: sanitizeSpreadsheetValue(c.rt || ''),
+      RW: sanitizeSpreadsheetValue(c.rw || ''),
+      Status: sanitizeSpreadsheetValue(c.status),
       Prioritas: c.isUrgent ? 'YA' : 'TIDAK',
-      'Tingkat Eskalasi': c.escalationLevel,
+      'Tingkat Eskalasi': sanitizeSpreadsheetValue(c.escalationLevel),
       'Tanggal Kejadian': new Date(c.incidentDate).toLocaleDateString('id-ID'),
       'Terakhir Diupdate': new Date(c.updatedAt).toLocaleDateString('id-ID'),
     }))
